@@ -1,2570 +1,2522 @@
-<!DOCTYPE html>
-<html lang="ko">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-<title>LEGENDARIUM</title>
+    <!DOCTYPE html>
+    <html lang="ko">
+    <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+    <title>LEGENDARIUM</title>
 
-<style>
-@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Noto+Sans+KR:wght@300;400;500;700&display=swap');
+    <style>
+    @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Noto+Sans+KR:wght@300;400;500;700&display=swap');
 
-* { box-sizing:border-box; }
+    * { box-sizing:border-box; }
 
-body {
-  margin:0;
-  overflow:hidden;
-  background:#101117;
-  color:#e9dfc9;
-  font-family:'Noto Sans KR',sans-serif;
-  touch-action:none;
-}
+    body {
+      margin:0;
+      overflow:hidden;
+      background:#101117;
+      color:#e9dfc9;
+      font-family:'Noto Sans KR',sans-serif;
+      touch-action:none;
+    }
 
-canvas { display:block; touch-action:none; }
+    canvas { display:block; touch-action:none; }
 
-button,select {
-  background:rgba(20,19,23,.94);
-  color:#e8d6ad;
-  border:1px solid #8b754f;
-  padding:10px 14px;
-  font-family:inherit;
-  cursor:pointer;
-  border-radius:3px;
-}
+    button,select {
+      background:rgba(20,19,23,.94);
+      color:#e8d6ad;
+      border:1px solid #8b754f;
+      padding:10px 14px;
+      font-family:inherit;
+      cursor:pointer;
+      border-radius:3px;
+    }
 
-button:active { background:#665033; }
+    button:active { background:#665033; }
 
-#loading {
-  position:fixed;
-  inset:0;
-  z-index:30;
-  background:#101117;
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  justify-content:center;
-  padding:20px;
-  text-align:center;
-}
+    #loading {
+      position:fixed;
+      inset:0;
+      z-index:30;
+      background:#101117;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      justify-content:center;
+      padding:20px;
+      text-align:center;
+    }
 
-#loading h1 {
-  font:36px Cinzel,serif;
-  letter-spacing:5px;
-  color:#d5b77a;
-}
+    #loading h1 {
+      font:36px Cinzel,serif;
+      letter-spacing:5px;
+      color:#d5b77a;
+    }
 
-#loading p {
-  color:#a69a83;
-  font-size:12px;
-  line-height:1.8;
-}
+    #loading p {
+      color:#a69a83;
+      font-size:12px;
+      line-height:1.8;
+    }
 
-#loadingError {
-  color:#ff9999!important;
-  max-width:500px;
-  overflow-wrap:anywhere;
-}
+    #loadingError {
+      color:#ff9999!important;
+      max-width:500px;
+      overflow-wrap:anywhere;
+    }
 
-#retryButton { display:none; margin-top:15px; }
+    #retryButton { display:none; margin-top:15px; }
 
-#start {
-  position:fixed;
-  inset:0;
-  z-index:20;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  background:rgba(5,6,10,.82);
-  backdrop-filter:blur(7px);
-  padding:20px;
-}
+    #start {
+      position:fixed;
+      inset:0;
+      z-index:20;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      background:rgba(5,6,10,.82);
+      backdrop-filter:blur(7px);
+      padding:20px;
+    }
 
-.start-card {
-  width:min(480px,100%);
-  text-align:center;
-  padding:38px 22px;
-  border:1px solid #a18451;
-  background:rgba(15,16,21,.97);
-  box-shadow:0 0 70px #000;
-}
+    .start-card {
+      width:min(480px,100%);
+      text-align:center;
+      padding:38px 22px;
+      border:1px solid #a18451;
+      background:rgba(15,16,21,.97);
+      box-shadow:0 0 70px #000;
+    }
 
-.start-card h1 {
-  font:500 clamp(25px,7vw,37px) Cinzel,serif;
-  letter-spacing:5px;
-  color:#d7b77b;
-}
+    .start-card h1 {
+      font:500 clamp(25px,7vw,37px) Cinzel,serif;
+      letter-spacing:5px;
+      color:#d7b77b;
+    }
 
-.start-card p {
-  color:#b8ad98;
-  font-size:13px;
-  line-height:2;
-}
+    .start-card p {
+      color:#b8ad98;
+      font-size:13px;
+      line-height:2;
+    }
 
-#startButton {
-  margin-top:20px;
-  padding:15px 28px;
-  font:14px Cinzel,serif;
-  letter-spacing:2px;
-  min-height:48px;
-}
+    #startButton {
+      margin-top:20px;
+      padding:15px 28px;
+      font:14px Cinzel,serif;
+      letter-spacing:2px;
+      min-height:48px;
+    }
 
-#hud {
-  position:fixed;
-  inset:0;
-  z-index:3;
-  pointer-events:none;
-  padding:18px;
-  display:flex;
-  flex-direction:column;
-  justify-content:space-between;
-}
+    #hud {
+      position:fixed;
+      inset:0;
+      z-index:3;
+      pointer-events:none;
+      padding:18px;
+      display:flex;
+      flex-direction:column;
+      justify-content:space-between;
+    }
 
-.topbar {
-  display:flex;
-  justify-content:space-between;
-  align-items:flex-start;
-  gap:8px;
-}
+    .topbar {
+      display:flex;
+      justify-content:space-between;
+      align-items:flex-start;
+      gap:8px;
+    }
 
-.brand {
-  font:19px Cinzel,serif;
-  letter-spacing:3px;
-  color:#d9bd84;
-  text-shadow:0 2px 8px #000;
-}
+    .brand {
+      font:19px Cinzel,serif;
+      letter-spacing:3px;
+      color:#d9bd84;
+      text-shadow:0 2px 8px #000;
+    }
 
-.subtitle {
-  font-size:9px;
-  letter-spacing:2px;
-  color:#c0b49e;
-  margin-top:5px;
-}
+    .subtitle {
+      font-size:9px;
+      letter-spacing:2px;
+      color:#c0b49e;
+      margin-top:5px;
+    }
 
-.topbar-right {
-  display:flex;
-  align-items:flex-start;
-  justify-content:flex-end;
-  gap:14px;
-  min-width:0;
-}
-.controls {
-  display:flex;
-  gap:7px;
-  pointer-events:auto;
-  flex-shrink:0;
-}
+    .topbar-right {
+      display:flex;
+      align-items:flex-start;
+      justify-content:flex-end;
+      gap:14px;
+      min-width:0;
+    }
+    .controls {
+      display:flex;
+      gap:7px;
+      pointer-events:auto;
+      flex-shrink:0;
+    }
 
-.controls select,.controls button {
-  font-size:11px;
-  padding:9px;
-}
+    .controls select,.controls button {
+      font-size:11px;
+      padding:9px;
+    }
 
-#location {
-  display:none;
-}
+    #location {
+      display:none;
+    }
 
-#galleryLocation {
-  display:none;
-  position:fixed;
-  top:68px;
-  left:50%;
-  transform:translateX(-50%);
-  z-index:6;
-  text-align:center;
-  padding:9px 18px;
-  max-width:min(56vw,420px);
-  background:rgba(20,20,22,.78);
-  border:1px solid rgba(196,164,105,.4);
-  backdrop-filter:blur(6px);
-}
-#galleryLocation.visible { display:block; }
+    #galleryLocation {
+      display:none;
+      position:fixed;
+      top:68px;
+      left:50%;
+      transform:translateX(-50%);
+      z-index:6;
+      text-align:center;
+      padding:9px 18px;
+      max-width:min(56vw,420px);
+      background:rgba(20,20,22,.78);
+      border:1px solid rgba(196,164,105,.4);
+      backdrop-filter:blur(6px);
+    }
+    #galleryLocation.visible { display:block; }
 
-#galleryName {
-  display:block;
-  font:16px Cinzel,serif;
-  color:#f0dfbd;
-  letter-spacing:2px;
-}
+    #galleryName {
+      display:block;
+      font:16px Cinzel,serif;
+      color:#f0dfbd;
+      letter-spacing:2px;
+    }
 
-#localTime {
-  font-size:10px;
-  color:#e0d5c2;
-}
+    #localTime {
+      font-size:10px;
+      color:#e0d5c2;
+    }
 
-#userLocation {
-  position:static;
-  z-index:8;
-  text-align:right;
-  color:#f2eadb;
-  font-size:12px;
-  line-height:1.55;
-  letter-spacing:.4px;
-  text-shadow:0 2px 7px rgba(0,0,0,.9);
-  pointer-events:none;
-  white-space:nowrap;
-  padding-top:2px;
-}
-#userLocation strong {
-  display:block;
-  font-size:13px;
-  font-weight:600;
-  color:#fff5e4;
-}
-#userClock {
-  color:#e4d5bb;
-  font-variant-numeric:tabular-nums;
-}
+    #userLocation {
+      position:static;
+      z-index:8;
+      text-align:right;
+      color:#f2eadb;
+      font-size:12px;
+      line-height:1.55;
+      letter-spacing:.4px;
+      text-shadow:0 2px 7px rgba(0,0,0,.9);
+      pointer-events:none;
+      white-space:nowrap;
+      padding-top:2px;
+    }
+    #userLocation strong {
+      display:block;
+      font-size:13px;
+      font-weight:600;
+      color:#fff5e4;
+    }
+    #userClock {
+      color:#e4d5bb;
+      font-variant-numeric:tabular-nums;
+    }
 
-#bottom {
-  text-align:center;
-  font-size:10px;
-  color:#d1c4a8;
-  text-shadow:0 2px 5px #000;
-}
+    #bottom {
+      text-align:center;
+      font-size:10px;
+      color:#d1c4a8;
+      text-shadow:0 2px 5px #000;
+    }
 
-#crosshair {
-  position:fixed;
-  left:50%;
-  top:50%;
-  transform:translate(-50%,-50%);
-  z-index:2;
-  pointer-events:none;
-  color:#fff0c8;
-  font-size:20px;
-}
+    #crosshair {
+      position:fixed;
+      left:50%;
+      top:50%;
+      transform:translate(-50%,-50%);
+      z-index:2;
+      pointer-events:none;
+      color:#fff0c8;
+      font-size:20px;
+    }
 
-#prompt {
-  display:none;
-  position:fixed;
-  left:50%;
-  top:57%;
-  transform:translateX(-50%);
-  z-index:4;
-  background:rgba(12,13,17,.9);
-  padding:10px 16px;
-  border:1px solid #9d8150;
-  color:#e8d4a9;
-  font-size:12px;
-  pointer-events:none;
-  white-space:nowrap;
-}
+    #prompt {
+      display:none;
+      position:fixed;
+      left:50%;
+      top:57%;
+      transform:translateX(-50%);
+      z-index:4;
+      background:rgba(12,13,17,.9);
+      padding:10px 16px;
+      border:1px solid #9d8150;
+      color:#e8d4a9;
+      font-size:12px;
+      pointer-events:none;
+      white-space:nowrap;
+    }
 
-#panel {
-  position:fixed;
-  z-index:15;
-  right:0;
-  top:0;
-  height:100%;
-  width:min(430px,92vw);
-  padding:30px 24px;
-  overflow-y:auto;
-  background:rgba(14,15,20,.97);
-  border-left:1px solid #9c8050;
-  transform:translateX(105%);
-  transition:transform .3s;
-  touch-action:pan-y;
-}
+    #panel {
+      position:fixed;
+      z-index:15;
+      right:0;
+      top:0;
+      height:100%;
+      width:min(430px,92vw);
+      padding:30px 24px;
+      overflow-y:auto;
+      background:rgba(14,15,20,.97);
+      border-left:1px solid #9c8050;
+      transform:translateX(105%);
+      transition:transform .3s;
+      touch-action:pan-y;
+    }
 
-#panel.open { transform:translateX(0); }
+    #panel.open { transform:translateX(0); }
 
-#panel .close {
-  float:right;
-  font-size:20px;
-  padding:5px 13px;
-}
+    #panel .close {
+      float:right;
+      font-size:20px;
+      padding:5px 13px;
+    }
 
-#panelCountry {
-  color:#b69a67;
-  font:12px Cinzel,serif;
-  letter-spacing:2px;
-  margin-top:30px;
-}
+    #panelCountry {
+      color:#b69a67;
+      font:12px Cinzel,serif;
+      letter-spacing:2px;
+      margin-top:30px;
+    }
 
-#panelTitle {
-  color:#e5c78e;
-  font:25px Cinzel,serif;
-  line-height:1.5;
-}
+    #panelTitle {
+      color:#e5c78e;
+      font:25px Cinzel,serif;
+      line-height:1.5;
+    }
 
-#panelDescription {
-  color:#c8c0b1;
-  font-size:14px;
-  line-height:2;
-}
+    #panelDescription {
+      color:#c8c0b1;
+      font-size:14px;
+      line-height:2;
+    }
 
-#panelMeta {
-  border-top:1px solid #51452f;
-  padding-top:15px;
-  margin-top:20px;
-  color:#a99c82;
-  font-size:12px;
-  line-height:2;
-}
+    #panelMeta {
+      border-top:1px solid #51452f;
+      padding-top:15px;
+      margin-top:20px;
+      color:#a99c82;
+      font-size:12px;
+      line-height:2;
+    }
 
-#joystick {
-  display:none;
-  position:fixed;
-  z-index:5;
-  bottom:35px;
-  left:24px;
-  width:120px;
-  height:120px;
-  border:2px solid rgba(214,184,128,.55);
-  background:rgba(10,10,15,.35);
-  border-radius:50%;
-  touch-action:none;
-}
+    #joystick {
+      display:none;
+      position:fixed;
+      z-index:5;
+      bottom:35px;
+      left:24px;
+      width:120px;
+      height:120px;
+      border:2px solid rgba(214,184,128,.55);
+      background:rgba(10,10,15,.35);
+      border-radius:50%;
+      touch-action:none;
+    }
 
-#stick {
-  position:absolute;
-  width:48px;
-  height:48px;
-  border-radius:50%;
-  left:34px;
-  top:34px;
-  background:rgba(216,186,133,.75);
-  border:1px solid #e4c58c;
-  pointer-events:none;
-}
+    #stick {
+      position:absolute;
+      width:48px;
+      height:48px;
+      border-radius:50%;
+      left:34px;
+      top:34px;
+      background:rgba(216,186,133,.75);
+      border:1px solid #e4c58c;
+      pointer-events:none;
+    }
 
-#mobileHint {
-  display:none;
-  position:fixed;
-  z-index:4;
-  bottom:12px;
-  right:14px;
-  color:#e8d6ad;
-  font-size:10px;
-  text-shadow:0 2px 5px #000;
-  pointer-events:none;
-}
+    #mobileHint {
+      display:none;
+      position:fixed;
+      z-index:4;
+      bottom:12px;
+      right:14px;
+      color:#e8d6ad;
+      font-size:10px;
+      text-shadow:0 2px 5px #000;
+      pointer-events:none;
+    }
 
-#mapPanel {
-  display:none;
-  position:fixed;
-  z-index:12;
-  inset:12% 5%;
-  padding:20px;
-  overflow:auto;
-  background:rgba(14,15,20,.97);
-  border:1px solid #9c8050;
-  touch-action:pan-y;
-}
+    #mapPanel {
+      display:none;
+      position:fixed;
+      z-index:12;
+      inset:12% 5%;
+      padding:20px;
+      overflow:auto;
+      background:rgba(14,15,20,.97);
+      border:1px solid #9c8050;
+      touch-action:pan-y;
+    }
 
-#mapPanel h2 {
-  font:22px Cinzel,serif;
-  color:#d9bd84;
-}
+    #mapPanel h2 {
+      font:22px Cinzel,serif;
+      color:#d9bd84;
+    }
 
-.mapItem {
-  display:block;
-  width:100%;
-  text-align:left;
-  margin:7px 0;
-}
+    .mapItem {
+      display:block;
+      width:100%;
+      text-align:left;
+      margin:7px 0;
+    }
 
-.rtl { direction:rtl; text-align:right; }
+    .rtl { direction:rtl; text-align:right; }
 
-@media(max-width:600px) {
-  #hud { padding:12px; }
-  .brand { font-size:14px; }
-  .subtitle { font-size:8px; }
-  #galleryLocation {
-    top:72px;
-    padding:7px 12px;
-    max-width:76vw;
-  }
-  #galleryName { font-size:13px; }
-  .topbar-right {
-    gap:7px;
-  }
-  #userLocation {
-    font-size:9px;
-    line-height:1.4;
-    padding-top:4px;
-  }
-  #userLocation strong { font-size:10px; }
-  #localTime { font-size:9px; }
-  #bottom { font-size:9px; }
-  #crosshair { font-size:17px; }
-  .controls { gap:5px; }
-  .controls select { max-width:82px; padding:8px 5px; }
-  .controls button { padding:8px 7px; }
-}
+    @media(max-width:600px) {
+      #hud { padding:12px; }
+      .brand { font-size:14px; }
+      .subtitle { font-size:8px; }
+      #galleryLocation {
+        top:72px;
+        padding:7px 12px;
+        max-width:76vw;
+      }
+      #galleryName { font-size:13px; }
+      .topbar-right {
+        gap:7px;
+      }
+      #userLocation {
+        font-size:9px;
+        line-height:1.4;
+        padding-top:4px;
+      }
+      #userLocation strong { font-size:10px; }
+      #localTime { font-size:9px; }
+      #bottom { font-size:9px; }
+      #crosshair { font-size:17px; }
+      .controls { gap:5px; }
+      .controls select { max-width:82px; padding:8px 5px; }
+      .controls button { padding:8px 7px; }
+    }
 
-body.touch-device #joystick,
-body.touch-device #mobileHint {
-  display:block;
-}
-</style>
-</head>
+    body.touch-device #joystick,
+    body.touch-device #mobileHint {
+      display:block;
+    }
+    </style>
+    </head>
 
-<body>
+    <body>
 
-<div id="loading">
-  <h1>LEGENDARIUM</h1>
-  <p>THE GRAND ARCHIVE OF WORLD LEGENDS</p>
-  <p id="loadingStatus">Preparing the museum...</p>
-  <p id="loadingError"></p>
-  <button id="retryButton" onclick="location.reload()">RETRY</button>
-</div>
-
-<div id="start">
-  <div class="start-card">
-    <h1>LEGENDARIUM</h1>
-    <p>
-      Every Legend Has a Place.<br>
-      Step into the archive of forgotten stories.<br><br>
-      세계의 전설을 탐험하는 가상 박물관
-    </p>
-    <button id="startButton">BEGIN EXPLORATION</button>
-    <p>
-      PC: WASD · 마우스<br>
-      모바일: 조이스틱 · 화면 드래그
-    </p>
-  </div>
-</div>
-
-<div id="hud">
-  <div class="topbar">
-    <div>
-      <div class="brand">LEGENDARIUM</div>
-      <div class="subtitle">EVERY LEGEND HAS A PLACE</div>
+    <div id="loading">
+      <h1>LEGENDARIUM</h1>
+      <p>THE GRAND ARCHIVE OF WORLD LEGENDS</p>
+      <p id="loadingStatus">Preparing the museum...</p>
+      <p id="loadingError"></p>
+      <button id="retryButton" onclick="location.reload()">RETRY</button>
     </div>
-    <div class="topbar-right">
-      <div id="userLocation">
-        <strong>대한민국 · 구미</strong>
-        <span id="userClock">--:--:--</span>
-      </div>
-      <div class="controls">
-      <select id="language">
-        <option value="ko">한국어</option>
-        <option value="ja">日本語</option>
-        <option value="zh">中文</option>
-        <option value="en">English</option>
-        <option value="ar">العربية</option>
-        <option value="es">Español</option>
-        <option value="el">Ελληνικά</option>
-      </select>
-      <button id="mapButton">MAP</button>
+
+    <div id="start">
+      <div class="start-card">
+        <h1>LEGENDARIUM</h1>
+        <p>
+          Every Legend Has a Place.<br>
+          Step into the archive of forgotten stories.<br><br>
+          세계의 전설을 탐험하는 가상 박물관
+        </p>
+        <button id="startButton">BEGIN EXPLORATION</button>
+        <p>
+          PC: WASD · 마우스<br>
+          모바일: 조이스틱 · 화면 드래그
+        </p>
       </div>
     </div>
-  </div>
-  <div id="galleryLocation">
-    <strong id="galleryName">GALLERY</strong>
-    <span id="localTime"></span>
-  </div>
-  <div id="bottom">WASD MOVE · MOUSE LOOK · TOUCH TO EXPLORE</div>
-</div>
 
-<div id="crosshair">+</div>
-<div id="prompt">전시물을 터치하거나 클릭하세요</div>
-<div id="joystick"><div id="stick"></div></div>
-<div id="mobileHint">오른쪽 화면 드래그: 시점 변경</div>
-
-<div id="panel">
-  <button class="close" id="closePanel">×</button>
-  <div id="panelCountry">LEGEND ARCHIVE</div>
-  <h2 id="panelTitle"></h2>
-  <p id="panelDescription"></p>
-  <div id="panelMeta"></div>
-</div>
-
-<div id="mapPanel">
-  <button id="closeMap" style="float:right">×</button>
-  <h2>WORLD LEGEND MAP</h2>
-  <div id="mapList"></div>
-</div>
-
-<script>
-window.loadingTimeout = setTimeout(() => {
-  const loading = document.getElementById('loading');
-  if (loading.style.display !== 'none') {
-    document.getElementById('loadingStatus').textContent =
-      '박물관 초기화가 지연되고 있습니다.';
-    document.getElementById('loadingError').textContent =
-      '인터넷 연결 또는 브라우저의 WebGL 지원 여부를 확인해 주세요.';
-    document.getElementById('retryButton').style.display = 'block';
-  }
-}, 25000);
-
-window.showLoadingError = function(error) {
-  const loading = document.getElementById('loading');
-  if (!loading || loading.style.display === 'none') return;
-  clearTimeout(window.loadingTimeout);
-  document.getElementById('loadingStatus').textContent =
-    '박물관을 불러오지 못했습니다.';
-  document.getElementById('loadingError').textContent =
-    error && error.message ? error.message : String(error);
-  document.getElementById('retryButton').style.display = 'block';
-};
-
-window.addEventListener('error', event => {
-  console.error('LEGENDARIUM ERROR:', event.message);
-});
-
-window.addEventListener('unhandledrejection', event => {
-  console.error('LEGENDARIUM PROMISE ERROR:', event.reason);
-  window.showLoadingError(event.reason);
-});
-</script>
-
-<script type="module">
-// Three.js CDN을 순서대로 시도한다. 첫 번째 CDN이 막혀도 두 번째 CDN으로 재시도한다.
-let THREE;
-try {
-  const threeSources = [
-    'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js',
-    'https://unpkg.com/three@0.170.0/build/three.module.js'
-  ];
-  let lastThreeError = null;
-  for (const source of threeSources) {
-    try {
-      THREE = await import(source);
-      break;
-    } catch (error) {
-      lastThreeError = error;
-      console.warn('Three.js CDN load failed:', source, error);
-    }
-  }
-  if (!THREE) {
-    throw lastThreeError || new Error('Three.js 모듈을 불러오지 못했습니다.');
-  }
-} catch (error) {
-  window.showLoadingError(new Error(
-    'Three.js 연결에 실패했습니다. 인터넷 연결을 확인한 뒤 다시 시도해 주세요. (' +
-    (error && error.message ? error.message : String(error)) + ')'
-  ));
-  throw error;
-}
-
-// ======================================
-// 1. LEGEND DATA
-// ======================================
-
-const galleries = [
-{
-  id:'korea',name:'KOREA',native:'한국',flag:'🇰🇷',
-  city:'Seoul',timezone:'Asia/Seoul',color:0x92734e,
-  legends:[
-    ['장산범','사람의 목소리를 흉내 내는 정체불명의 괴물','한국의 현대 구전 괴담으로 알려진 존재다. 산속에서 사람의 목소리를 흉내 내어 길을 잃게 만든다는 이야기가 전해진다.'],
-    ['아랑각 전설','억울한 죽음을 당한 아랑의 원혼','경남 밀양 지역에 전해지는 전설이다. 억울하게 죽은 아랑의 사연과 원혼이 고을의 문제를 드러낸다는 이야기로 알려져 있다.'],
-    ['선녀와 나무꾼','하늘에서 내려온 선녀와 나무꾼의 이야기','하늘에서 내려온 선녀와 나무꾼의 만남을 그린 한국의 대표적인 설화다.']
-  ]
-},
-{
-  id:'japan',name:'JAPAN',native:'일본',flag:'🇯🇵',
-  city:'Tokyo',timezone:'Asia/Tokyo',color:0x9b7775,
-  legends:[
-    ['유키온나','눈보라 속에 나타나는 눈의 여인','일본의 설화에 등장하는 눈의 정령이다. 눈 내리는 밤에 나타나는 신비로운 여인의 모습으로 전해진다.'],
-    ['우라시마 타로','용궁에 다녀온 남자와 시간의 비밀','거북이를 구한 우라시마 타로가 용궁에서 시간을 보내고 돌아온다는 일본의 옛이야기다.'],
-    ['야마타노오로치','여덟 개의 머리를 가진 거대한 뱀','일본 신화에 등장하는 거대한 괴물 뱀이다. 스사노오가 오로치를 물리치는 이야기로 유명하다.']
-  ]
-},
-{
-  id:'china',name:'CHINA',native:'중국',flag:'🇨🇳',
-  city:'Beijing',timezone:'Asia/Shanghai',color:0xa64d39,
-  legends:[
-    ['항아분월','불사의 약을 먹고 달로 올라간 항아','중국 신화에서 항아가 불사의 약을 먹고 달로 올라가게 된 이야기다.'],
-    ['백사전','인간 남자와 사랑에 빠진 흰 뱀 요괴','흰 뱀 요괴 백소정과 인간 허선의 사랑을 다루는 중국의 유명한 전설이다.'],
-    ['견우직녀','은하수를 사이에 두고 떨어진 연인','견우와 직녀가 은하수를 사이에 두고 떨어져 지내다가 정해진 날에 만난다는 이야기다.']
-  ]
-},
-{
-  id:'mexico',name:'MEXICO',native:'멕시코',flag:'🇲🇽',
-  city:'Mexico City',timezone:'America/Mexico_City',color:0x8c7946,
-  legends:[
-    ['라 요로나','아이들을 찾아 울며 떠도는 여인','멕시코와 라틴아메리카 여러 지역에서 전해지는 유령 이야기다. 밤에 아이들을 찾아 울부짖는 여인의 모습으로 묘사된다.'],
-    ['케찰코아틀','깃털 달린 뱀의 신','메소아메리카 문화권에서 중요한 신격이다. 깃털 달린 뱀의 모습으로 표현된다.'],
-    ['포포카테페틀과 이스타시우아틀','두 화산에 얽힌 비극적인 사랑','멕시코의 두 화산을 연인에 비유하는 전설이다.']
-  ]
-},
-{
-  id:'greece',name:'GREECE',native:'그리스',flag:'🇬🇷',
-  city:'Athens',timezone:'Europe/Athens',color:0x9b9b8d,
-  legends:[
-    ['칼리칸차로이','크리스마스에 지상으로 올라오는 지하 요괴','그리스 민속에서 겨울철에 나타난다고 전해지는 장난스러운 요괴들이다.'],
-    ['베니아의 우물','한밤중 우물에서 나타나는 유령 기수','지역적으로 전해지는 유령 이야기로 소개되는 전승이다. 구체적인 기록과 지역 출처는 추가 확인이 필요하다.'],
-    ['드로술리테스','성벽 주변에 나타난다는 유령 군대','크레타섬 프랑고카스텔로 인근에서 전해지는 유령 군대 이야기다.']
-  ]
-},
-{
-  id:'uk',name:'UNITED KINGDOM',native:'영국',flag:'🇬🇧',
-  city:'London',timezone:'Europe/London',color:0x5c6672,
-  legends:[
-    ['블랙 셔크','붉은 눈을 가진 검은 유령 개','영국 이스트앵글리아 지역에서 전해지는 검은 개의 유령 전설이다.'],
-    ['울핏의 초록 아이들','정체불명의 땅에서 왔다는 초록색 피부의 남매','중세 영국에서 기록된 신비한 이야기다.'],
-    ['스프링힐드 잭','비정상적으로 높이 뛰어오르는 정체불명의 괴인','19세기 영국에서 목격담이 퍼진 괴이한 인물이다.']
-  ]
-},
-{
-  id:'usa',name:'UNITED STATES',native:'미국',flag:'🇺🇸',
-  city:'New York',timezone:'America/New_York',color:0x65735b,
-  legends:[
-    ['모스맨','붉은 눈과 거대한 날개를 가진 미확인 생물','미국 웨스트버지니아주 포인트 플레전트 지역의 현대 민속에서 유명해진 존재다.'],
-    ['저지 데빌','뉴저지 숲에 산다는 기괴한 괴물','뉴저지 파인 배런스 지역과 관련된 괴물 전설이다.'],
-    ['벨 위치','벨 가족을 괴롭혔다는 정체불명의 영혼','미국 테네시주의 벨 가족과 관련된 유명한 유령 이야기다.']
-  ]
-},
-{
-  id:'france',name:'FRANCE',native:'프랑스',flag:'🇫🇷',
-  city:'Paris',timezone:'Europe/Paris',color:0x8c777f,
-  legends:[
-    ['멜뤼진','특정한 날 뱀의 모습으로 변하는 여인','프랑스와 유럽 중세 전승에 등장하는 신비로운 여성이다.'],
-    ['게보당의 괴수','18세기 프랑스에서 사람들을 공포에 빠뜨린 짐승','18세기 프랑스 게보당 지역에서 벌어진 실제 사건과 민간 전승이 결합된 이야기다.'],
-    ['파리 카타콤베의 유령 전설','지하 납골당에 얽힌 괴담','파리 지하 납골당을 배경으로 여러 도시 괴담과 유령 이야기가 전해진다.']
-  ]
-},
-{
-  id:'egypt',name:'EGYPT',native:'이집트',flag:'🇪🇬',
-  city:'Cairo',timezone:'Africa/Cairo',color:0xb38a4b,
-  legends:[
-    ['파라오의 저주','왕의 무덤을 침범한 사람에게 내린다는 저주','고대 이집트의 무덤과 관련된 저주 이야기다.'],
-    ['아부 리글 마스루카','불에 탄 다리를 가진 유령','이집트 민속에서 소개되는 기이한 유령 이야기다.'],
-    ['시와 오아시스의 진','사막에 산다고 믿어지는 보이지 않는 존재','진은 이슬람 문화권의 전승에서 중요한 초자연적 존재다.']
-  ]
-},
-{
-  id:'arab',name:'ARAB WORLD',native:'아랍권',flag:'🌙',
-  city:'Riyadh',timezone:'Asia/Riyadh',color:0x8a8060,
-  legends:[
-    ['구울','사막과 무덤을 떠도는 괴물','아랍 민속과 문학에 등장하는 초자연적 존재다.'],
-    ['움 알 두와이스','아름다운 여성의 모습으로 나타나는 요괴','걸프 지역에서 알려진 민속 속 존재다.'],
-    ['알 바르하우트','악령이 머문다고 전해지는 지옥의 우물','예멘의 바르후트 우물과 관련된 전승이다.']
-  ]
-}
-];
-
-// ======================================
-// 2. UI
-// ======================================
-
-const ui = {
-  ko:{map:'지도',hall:'그랜드 홀',welcome:'박물관에 오신 것을 환영합니다',prompt:'전시물을 터치하거나 클릭하세요',region:'문화권',story:'전설 소개',move:'WASD 이동 · 마우스 시점 변경 · 모바일 조이스틱'},
-  en:{map:'MAP',hall:'GRAND HALL',welcome:'Welcome to the museum',prompt:'Touch or click an exhibit',region:'CULTURE',story:'THE LEGEND',move:'WASD Move · Mouse Look · Joystick'},
-  ja:{map:'地図',hall:'グランドホール',welcome:'博物館へようこそ',prompt:'展示物をタッチしてください',region:'文化圏',story:'伝説の紹介',move:'WASD移動 · マウス視点 · ジョイスティック'},
-  zh:{map:'地图',hall:'中央大厅',welcome:'欢迎来到博物馆',prompt:'点击展品',region:'文化区域',story:'传说介绍',move:'WASD移动 · 鼠标视角 · 摇杆'},
-  ar:{map:'الخريطة',hall:'القاعة الكبرى',welcome:'مرحباً بكم في المتحف',prompt:'المس المعروضات',region:'المنطقة الثقافية',story:'الأسطورة',move:'WASD · تحريك العصا · اسحب للنظر'},
-  es:{map:'MAPA',hall:'GRAN SALÓN',welcome:'Bienvenido al museo',prompt:'Toca una exhibición',region:'REGIÓN',story:'LA LEYENDA',move:'WASD · Ratón · Joystick'},
-  el:{map:'ΧΑΡΤΗΣ',hall:'ΜΕΓΑΛΗ ΑΙΘΟΥΣΑ',welcome:'Καλώς ήρθατε στο μουσείο',prompt:'Αγγίξτε ένα έκθεμα',region:'ΠΟΛΙΤΙΣΜΟΣ',story:'Ο ΜΥΘΟΣ',move:'WASD · Ποντίκι · Joystick'}
-};
-
-let language = 'ko';
-let activeGallery = null;
-let activeExhibit = null;
-let playing = false;
-let insideGalleryIndex = null;
-
-const isMobile =
-  matchMedia('(pointer:coarse)').matches ||
-  'ontouchstart' in window;
-
-if(isMobile) document.body.classList.add('touch-device');
-
-// ======================================
-// 3. THREE SETUP
-// ======================================
-
-let scene, camera, renderer;
-let ambientLight, sunLight;
-
-const exhibitMeshes = [];
-const doorMeshes = [];
-const galleryObjects = [];
-
-let yaw = Math.PI;
-let pitch = 0;
-
-const keys = {};
-const movement = new THREE.Vector2();
-
-const joystick = document.getElementById('joystick');
-const stick = document.getElementById('stick');
-
-let joystickPointer = null;
-let lookPointer = null;
-let lastLookX = 0;
-let lastLookY = 0;
-let touchStartX = 0;
-let touchStartY = 0;
-let touchStartTime = 0;
-let lookMoved = false;
-
-const raycaster = new THREE.Raycaster();
-const center = new THREE.Vector2();
-
-const gold = new THREE.MeshStandardMaterial({
-  color:0xb3945d,metalness:.65,roughness:.35
-});
-
-const marble = new THREE.MeshStandardMaterial({
-  color:0x77747a,roughness:.35
-});
-
-const darkStone = new THREE.MeshStandardMaterial({
-  color:0x25252b,roughness:.65
-});
-
-function box(w,h,d,material,x,y,z,parent=scene) {
-  const mesh = new THREE.Mesh(
-    new THREE.BoxGeometry(w,h,d),material
-  );
-  mesh.position.set(x,y,z);
-  mesh.castShadow = !isMobile;
-  mesh.receiveShadow = !isMobile;
-  parent.add(mesh);
-  return mesh;
-}
-
-function cylinder(rt,rb,h,material,x,y,z,parent=scene) {
-  const mesh = new THREE.Mesh(
-    new THREE.CylinderGeometry(rt,rb,h,20),material
-  );
-  mesh.position.set(x,y,z);
-  mesh.castShadow = !isMobile;
-  parent.add(mesh);
-  return mesh;
-}
-
-function makeText(text,x,y,z,parent=scene) {
-  const canvas = document.createElement('canvas');
-  canvas.width = 1024;
-  canvas.height = 256;
-
-  const ctx = canvas.getContext('2d');
-  ctx.fillStyle = '#ead6a9';
-  ctx.font = 'bold 60px Georgia, sans-serif';
-  ctx.textAlign = 'center';
-  ctx.fillText(text,512,145);
-
-  const texture = new THREE.CanvasTexture(canvas);
-  const sprite = new THREE.Sprite(
-    new THREE.SpriteMaterial({
-      map:texture,transparent:true,depthWrite:false
-    })
-  );
-
-  sprite.position.set(x,y,z);
-  sprite.scale.set(8,2,1);
-  parent.add(sprite);
-  return sprite;
-}
-
-function createWorld() {
-  if (!window.WebGLRenderingContext) {
-    throw new Error('이 브라우저에서는 WebGL을 사용할 수 없습니다. 최신 브라우저에서 다시 열어 주세요.');
-  }
-  scene = new THREE.Scene();
-  scene.background = new THREE.Color(0x11151e);
-  scene.fog = new THREE.Fog(0x11151e,45,125);
-
-  camera = new THREE.PerspectiveCamera(
-    70,innerWidth/innerHeight,.1,250
-  );
-  camera.position.set(0,1.7,0);
-  camera.rotation.order = 'YXZ';
-
-  renderer = new THREE.WebGLRenderer({
-    antialias:!isMobile,
-    powerPreference:'high-performance'
-  });
-
-  renderer.setSize(innerWidth,innerHeight);
-  renderer.setPixelRatio(Math.min(devicePixelRatio,1.7));
-  renderer.shadowMap.enabled = !isMobile;
-  renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.15;
-
-  document.body.appendChild(renderer.domElement);
-
-  ambientLight = new THREE.HemisphereLight(
-    0xffffff,0xdedede,1.75
-  );
-  scene.add(ambientLight);
-
-  sunLight = new THREE.DirectionalLight(0xffffff,1.55);
-  sunLight.position.set(20,35,10);
-  sunLight.castShadow = !isMobile;
-  scene.add(sunLight);
-
-  createGrandHall();
-  createGalleries();
-}
-
-// ======================================
-// 4. GRAND HALL SKYLIGHT
-// ======================================
-
-let skyGroup;
-let skyMaterial;
-let skyMode = '';
-let skyHour = 12;
-
-const skyObjects = {
-  clouds:[],
-  birds:[],
-  airplane:null,
-  stars:[],
-  moon:null,
-  meteors:[]
-};
-
-function createGrandHall() {
-  const floor = new THREE.Mesh(
-    new THREE.CircleGeometry(60,72),
-    new THREE.MeshStandardMaterial({
-      color:0xf1f1ef,roughness:.78
-    })
-  );
-
-  floor.rotation.x = -Math.PI/2;
-  scene.add(floor);
-
-  for(const r of [8,10,13,16]) {
-    const ring = new THREE.Mesh(
-      new THREE.RingGeometry(r-.06,r+.06,72),
-      gold
-    );
-    ring.rotation.x = -Math.PI/2;
-    ring.position.y = .03;
-    scene.add(ring);
-  }
-
-  cylinder(4.3,4.3,.18,gold,0,.15,0);
-  cylinder(3.9,3.9,.19,darkStone,0,.25,0);
-
-  // 그랜드홀 중앙 주변의 장식 기둥은 배치하지 않는다.
-
-  // 그랜드홀 천장: 중앙의 작은 유리돔 부분만 하늘이 보이도록 개구부를 둔다.
-  const ceilingShape = new THREE.Shape();
-  ceilingShape.absarc(0,0,24,0,Math.PI*2,false);
-  const ceilingOpening = new THREE.Path();
-  ceilingOpening.absarc(0,0,7.5,0,Math.PI*2,true);
-  ceilingShape.holes.push(ceilingOpening);
-
-  const grandCeiling = new THREE.Mesh(
-    new THREE.ShapeGeometry(ceilingShape,64),
-    new THREE.MeshStandardMaterial({
-      color:0xf7f7f5,
-      roughness:.92,
-      side:THREE.DoubleSide
-    })
-  );
-  grandCeiling.rotation.x = -Math.PI/2;
-  grandCeiling.position.y = 9;
-  scene.add(grandCeiling);
-
-  // 천창 테두리
-  const frame = new THREE.Mesh(
-    new THREE.TorusGeometry(7.5,.22,12,96),
-    gold
-  );
-
-  frame.rotation.x = Math.PI/2;
-  frame.position.y = 9;
-  scene.add(frame);
-
-  // 돔의 곡선 프레임
-  for(let i=0;i<12;i++) {
-    const angle = i*Math.PI/12;
-    const points = [];
-
-    for(let j=0;j<=48;j++) {
-      const t = j/48*Math.PI;
-      points.push(new THREE.Vector3(
-        Math.cos(t)*7.5,
-        Math.sin(t)*7.5,
-        0
-      ));
-    }
-
-    const geometry = new THREE.TubeGeometry(
-      new THREE.CatmullRomCurve3(points),
-      48,.055,6,false
-    );
-
-    const rib = new THREE.Mesh(geometry,gold);
-    rib.rotation.y = angle;
-    rib.position.y = 9;
-    scene.add(rib);
-  }
-
-  // 투명 유리 돔
-  const glass = new THREE.Mesh(
-    new THREE.SphereGeometry(
-      7.5,48,24,0,Math.PI*2,0,Math.PI/2
-    ),
-    new THREE.MeshPhysicalMaterial({
-      color:0xdceeff,
-      transparent:true,
-      opacity:.035,
-      roughness:.05,
-      metalness:.05,
-      depthWrite:false,
-      side:THREE.DoubleSide
-    })
-  );
-
-  glass.position.y = 9;
-  glass.renderOrder = 2;
-  scene.add(glass);
-
-  createDynamicSky();
-}
-
-// ======================================
-// 5. DYNAMIC SKY
-// ======================================
-
-function createDynamicSky() {
-  skyGroup = new THREE.Group();
-  scene.add(skyGroup);
-
-  skyMaterial = new THREE.MeshBasicMaterial({
-    color:0x79b9ed,
-    side:THREE.BackSide,
-    fog:false,
-    depthWrite:false
-  });
-
-  const dome = new THREE.Mesh(
-    new THREE.SphereGeometry(
-      110,48,24,0,Math.PI*2,0,Math.PI/2
-    ),
-    skyMaterial
-  );
-
-  dome.position.y = 8;
-  skyGroup.add(dome);
-
-  createClouds();
-  createBirds();
-  createAirplane();
-  createMoon();
-  createStars();
-  createMeteors();
-
-  updateSkyTime();
-}
-
-// ======================================
-// CLOUDS
-// ======================================
-
-function createClouds() {
-  const cloudMaterial = new THREE.MeshBasicMaterial({
-    color:0xffffff,
-    transparent:true,
-    opacity:.85,
-    depthWrite:false,
-    fog:false
-  });
-
-  const cloudGeometry = new THREE.SphereGeometry(1,10,8);
-
-  for(let i=0;i<22;i++) {
-    const cloud = new THREE.Group();
-    const pieces = 4+Math.floor(Math.random()*4);
-
-    for(let j=0;j<pieces;j++) {
-      const puff = new THREE.Mesh(
-        cloudGeometry,cloudMaterial.clone()
-      );
-
-      puff.position.set(
-        (j-pieces/2)*2.2,
-        Math.random()*1.2,
-        Math.random()*1.5
-      );
-
-      puff.scale.set(
-        2+Math.random()*1.5,
-        1+Math.random(),
-        1.5+Math.random()
-      );
-
-      cloud.add(puff);
-    }
-
-    const angle = Math.random()*Math.PI*2;
-    const radius = 15+Math.random()*40;
-
-    cloud.position.set(
-      Math.cos(angle)*radius,
-      25+Math.random()*30,
-      Math.sin(angle)*radius
-    );
-
-    cloud.userData.speed = .4+Math.random()*.5;
-
-    skyGroup.add(cloud);
-    skyObjects.clouds.push(cloud);
-  }
-}
-
-// ======================================
-// BIRDS
-// ======================================
-
-function createBirds() {
-  const material = new THREE.MeshBasicMaterial({
-    color:0x343c49,
-    side:THREE.DoubleSide,
-    fog:false
-  });
-
-  for(let i=0;i<8;i++) {
-    const bird = new THREE.Group();
-
-    const leftWing = new THREE.Mesh(
-      new THREE.ConeGeometry(.7,2,3),material
-    );
-
-    leftWing.rotation.z = -Math.PI/2;
-    leftWing.position.x = -.65;
-
-    const rightWing = leftWing.clone();
-    rightWing.rotation.z = Math.PI/2;
-    rightWing.position.x = .65;
-
-    bird.add(leftWing,rightWing);
-
-    const angle = Math.random()*Math.PI*2;
-    const radius = 15+Math.random()*25;
-
-    bird.position.set(
-      Math.cos(angle)*radius,
-      23+Math.random()*12,
-      Math.sin(angle)*radius
-    );
-
-    bird.userData = {
-      angle,radius,
-      speed:.08+Math.random()*.06,
-      leftWing,rightWing
+    <div id="hud">
+      <div class="topbar">
+        <div>
+          <div class="brand">LEGENDARIUM</div>
+          <div class="subtitle">EVERY LEGEND HAS A PLACE</div>
+        </div>
+        <div class="topbar-right">
+          <div id="userLocation">
+            <strong>대한민국 · 구미</strong>
+            <span id="userClock">--:--:--</span>
+          </div>
+          <div class="controls">
+          <select id="language">
+            <option value="ko">한국어</option>
+            <option value="ja">日本語</option>
+            <option value="zh">中文</option>
+            <option value="en">English</option>
+            <option value="ar">العربية</option>
+            <option value="es">Español</option>
+            <option value="el">Ελληνικά</option>
+          </select>
+          <button id="mapButton">MAP</button>
+          </div>
+        </div>
+      </div>
+      <div id="galleryLocation">
+        <strong id="galleryName">GALLERY</strong>
+        <span id="localTime"></span>
+      </div>
+      <div id="bottom">WASD MOVE · MOUSE LOOK · TOUCH TO EXPLORE</div>
+    </div>
+
+    <div id="crosshair">+</div>
+    <div id="prompt">전시물을 터치하거나 클릭하세요</div>
+    <div id="joystick"><div id="stick"></div></div>
+    <div id="mobileHint">오른쪽 화면 드래그: 시점 변경</div>
+
+    <div id="panel">
+      <button class="close" id="closePanel">×</button>
+      <div id="panelCountry">LEGEND ARCHIVE</div>
+      <h2 id="panelTitle"></h2>
+      <p id="panelDescription"></p>
+      <div id="panelMeta"></div>
+    </div>
+
+    <div id="mapPanel">
+      <button id="closeMap" style="float:right">×</button>
+      <h2>WORLD LEGEND MAP</h2>
+      <div id="mapList"></div>
+    </div>
+
+    <script>
+    window.loadingTimeout = setTimeout(() => {
+      const loading = document.getElementById('loading');
+      if (loading.style.display !== 'none') {
+        document.getElementById('loadingStatus').textContent =
+          '박물관 초기화가 지연되고 있습니다.';
+        document.getElementById('loadingError').textContent =
+          '인터넷 연결 또는 브라우저의 WebGL 지원 여부를 확인해 주세요.';
+        document.getElementById('retryButton').style.display = 'block';
+      }
+    }, 25000);
+
+    window.showLoadingError = function(error) {
+      const loading = document.getElementById('loading');
+      if (!loading || loading.style.display === 'none') return;
+      clearTimeout(window.loadingTimeout);
+      document.getElementById('loadingStatus').textContent =
+        '박물관을 불러오지 못했습니다.';
+      document.getElementById('loadingError').textContent =
+        error && error.message ? error.message : String(error);
+      document.getElementById('retryButton').style.display = 'block';
     };
 
-    skyGroup.add(bird);
-    skyObjects.birds.push(bird);
-  }
-}
-
-// ======================================
-// AIRPLANE
-// ======================================
-
-function createAirplane() {
-  const airplane = new THREE.Group();
-
-  const white = new THREE.MeshBasicMaterial({
-    color:0xf4f4f4,fog:false
-  });
-
-  const body = new THREE.Mesh(
-    new THREE.CylinderGeometry(.25,.25,4,8),white
-  );
-  body.rotation.x = Math.PI/2;
-  airplane.add(body);
-
-  const wings = new THREE.Mesh(
-    new THREE.BoxGeometry(5,.08,.65),white
-  );
-  airplane.add(wings);
-
-  const tail = new THREE.Mesh(
-    new THREE.BoxGeometry(1.6,.08,.4),white
-  );
-  tail.position.z = 1.6;
-  airplane.add(tail);
-
-  const fin = new THREE.Mesh(
-    new THREE.BoxGeometry(.08,.8,.6),white
-  );
-  fin.position.set(0,.4,1.6);
-  airplane.add(fin);
-
-  airplane.position.set(-65,45,-30);
-  airplane.scale.setScalar(.8);
-
-  skyGroup.add(airplane);
-  skyObjects.airplane = airplane;
-}
-
-// ======================================
-// MOON
-// ======================================
-
-function createMoon() {
-  const moon = new THREE.Group();
-
-  const surface = new THREE.Mesh(
-    new THREE.SphereGeometry(5,32,24),
-    new THREE.MeshBasicMaterial({
-      color:0xffefc6,fog:false
-    })
-  );
-
-  moon.add(surface);
-
-  const glow = new THREE.Mesh(
-    new THREE.SphereGeometry(6.8,32,24),
-    new THREE.MeshBasicMaterial({
-      color:0xffedb4,
-      transparent:true,
-      opacity:.12,
-      depthWrite:false,
-      fog:false
-    })
-  );
-
-  moon.add(glow);
-
-  // 천창에서 보이도록 달을 위쪽에 배치
-  moon.position.set(12,65,-18);
-
-  skyGroup.add(moon);
-  skyObjects.moon = moon;
-}
-
-// ======================================
-// STARS
-// ======================================
-
-function createStars() {
-  const positions = [];
-
-  for(let i=0;i<650;i++) {
-    const theta = Math.random()*Math.PI*2;
-    const phi = Math.random()*Math.PI*.43;
-    const radius = 95;
-
-    positions.push(
-      Math.sin(phi)*Math.cos(theta)*radius,
-      Math.cos(phi)*radius+8,
-      Math.sin(phi)*Math.sin(theta)*radius
-    );
-  }
-
-  const geometry = new THREE.BufferGeometry();
-
-  geometry.setAttribute(
-    'position',
-    new THREE.Float32BufferAttribute(positions,3)
-  );
-
-  const material = new THREE.PointsMaterial({
-    color:0xffffff,
-    size:.85,
-    transparent:true,
-    opacity:.9,
-    sizeAttenuation:true,
-    fog:false
-  });
-
-  const stars = new THREE.Points(geometry,material);
-  skyGroup.add(stars);
-  skyObjects.stars.push(stars);
-}
-
-// ======================================
-// SHOOTING STARS
-// ======================================
-
-function createMeteors() {
-  const material = new THREE.LineBasicMaterial({
-    color:0xcceeff,
-    transparent:true,
-    opacity:0,
-    fog:false
-  });
-
-  for(let i=0;i<3;i++) {
-    const geometry = new THREE.BufferGeometry()
-      .setFromPoints([
-        new THREE.Vector3(0,0,0),
-        new THREE.Vector3(-5,3,0)
-      ]);
-
-    const meteor = new THREE.Line(
-      geometry,material.clone()
-    );
-
-    meteor.position.set(
-      Math.random()*40-20,
-      55+Math.random()*25,
-      Math.random()*40-20
-    );
-
-    meteor.userData = {
-      active:false,
-      life:0,
-      delay:8+Math.random()*25
-    };
-
-    skyGroup.add(meteor);
-    skyObjects.meteors.push(meteor);
-  }
-}
-
-// ======================================
-// 6. LOCAL SKY TIME
-// ======================================
-
-function getUserLocalHour() {
-  const now = new Date();
-  return now.getHours()+now.getMinutes()/60;
-}
-
-function updateSkyTime() {
-  const hour = getUserLocalHour();
-  skyHour = hour;
-
-  let mode,color;
-
-  if(hour>=5 && hour<7) {
-    mode='sunrise';
-    color=0xf3a887;
-  } else if(hour>=7 && hour<17) {
-    mode='day';
-    color=0x78b9ed;
-  } else if(hour>=17 && hour<19) {
-    mode='sunset';
-    color=0xe58d76;
-  } else {
-    mode='night';
-    color=0x101b3b;
-  }
-
-  skyMode = mode;
-  skyMaterial.color.setHex(color);
-
-  const isNight = mode==='night';
-
-  skyObjects.clouds.forEach(cloud => {
-    cloud.visible = true;
-
-    cloud.children.forEach(puff => {
-      puff.material.opacity = isNight?.16:.85;
-      puff.material.color.setHex(
-        isNight?0x66738d:0xffffff
-      );
+    window.addEventListener('error', event => {
+      console.error('LEGENDARIUM ERROR:', event.message);
     });
-  });
 
-  skyObjects.birds.forEach(bird => {
-    bird.visible = !isNight;
-  });
+    window.addEventListener('unhandledrejection', event => {
+      console.error('LEGENDARIUM PROMISE ERROR:', event.reason);
+      window.showLoadingError(event.reason);
+    });
+    </script>
 
-  if(skyObjects.airplane) {
-    skyObjects.airplane.visible = !isNight;
-  }
-
-  if(skyObjects.moon) {
-    skyObjects.moon.visible = isNight;
-  }
-
-  skyObjects.stars.forEach(stars => {
-    stars.visible = isNight;
-  });
-
-  skyObjects.meteors.forEach(meteor => {
-    meteor.visible = isNight;
-    if(!isNight) {
-      meteor.material.opacity = 0;
-      meteor.userData.active = false;
+    <script type="module">
+    // Three.js CDN을 순서대로 시도한다. 첫 번째 CDN이 막혀도 두 번째 CDN으로 재시도한다.
+    let THREE;
+    try {
+      const threeSources = [
+        'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js',
+        'https://unpkg.com/three@0.170.0/build/three.module.js'
+      ];
+      let lastThreeError = null;
+      for (const source of threeSources) {
+        try {
+          THREE = await import(source);
+          break;
+        } catch (error) {
+          lastThreeError = error;
+          console.warn('Three.js CDN load failed:', source, error);
+        }
+      }
+      if (!THREE) {
+        throw lastThreeError || new Error('Three.js 모듈을 불러오지 못했습니다.');
+      }
+    } catch (error) {
+      window.showLoadingError(new Error(
+        'Three.js 연결에 실패했습니다. 인터넷 연결을 확인한 뒤 다시 시도해 주세요. (' +
+        (error && error.message ? error.message : String(error)) + ')'
+      ));
+      throw error;
     }
-  });
 
-  // 실내 조명도 현지 시간에 따라 변화
-  if(ambientLight) {
-    ambientLight.intensity = isNight?1.0:1.5;
-  }
+    // ======================================
+    // 1. LEGEND DATA
+    // ======================================
 
-  if(sunLight) {
-    sunLight.intensity = isNight?.6:2;
-  }
-}
-
-// ======================================
-// 7. SKY ANIMATION
-// ======================================
-
-function animateSky(dt,elapsed) {
-  if(!skyGroup) return;
-
-  // 구름 이동
-  skyObjects.clouds.forEach(cloud => {
-    cloud.position.x += cloud.userData.speed*dt;
-
-    if(cloud.position.x>75) {
-      cloud.position.x=-75;
+    const galleries = [
+    {
+      id:'korea',name:'KOREA',native:'한국',flag:'🇰🇷',
+      city:'Seoul',timezone:'Asia/Seoul',color:0x92734e,
+      legends:[
+        ['장산범','사람의 목소리를 흉내 내는 정체불명의 괴물','한국의 현대 구전 괴담으로 알려진 존재다. 산속에서 사람의 목소리를 흉내 내어 길을 잃게 만든다는 이야기가 전해진다.'],
+        ['아랑각 전설','억울한 죽음을 당한 아랑의 원혼','경남 밀양 지역에 전해지는 전설이다. 억울하게 죽은 아랑의 사연과 원혼이 고을의 문제를 드러낸다는 이야기로 알려져 있다.'],
+        ['선녀와 나무꾼','하늘에서 내려온 선녀와 나무꾼의 이야기','하늘에서 내려온 선녀와 나무꾼의 만남을 그린 한국의 대표적인 설화다.']
+      ]
+    },
+    {
+      id:'japan',name:'JAPAN',native:'일본',flag:'🇯🇵',
+      city:'Tokyo',timezone:'Asia/Tokyo',color:0x9b7775,
+      legends:[
+        ['유키온나','눈보라 속에 나타나는 눈의 여인','일본의 설화에 등장하는 눈의 정령이다. 눈 내리는 밤에 나타나는 신비로운 여인의 모습으로 전해진다.'],
+        ['우라시마 타로','용궁에 다녀온 남자와 시간의 비밀','거북이를 구한 우라시마 타로가 용궁에서 시간을 보내고 돌아온다는 일본의 옛이야기다.'],
+        ['야마타노오로치','여덟 개의 머리를 가진 거대한 뱀','일본 신화에 등장하는 거대한 괴물 뱀이다. 스사노오가 오로치를 물리치는 이야기로 유명하다.']
+      ]
+    },
+    {
+      id:'china',name:'CHINA',native:'중국',flag:'🇨🇳',
+      city:'Beijing',timezone:'Asia/Shanghai',color:0xa64d39,
+      legends:[
+        ['항아분월','불사의 약을 먹고 달로 올라간 항아','중국 신화에서 항아가 불사의 약을 먹고 달로 올라가게 된 이야기다.'],
+        ['백사전','인간 남자와 사랑에 빠진 흰 뱀 요괴','흰 뱀 요괴 백소정과 인간 허선의 사랑을 다루는 중국의 유명한 전설이다.'],
+        ['견우직녀','은하수를 사이에 두고 떨어진 연인','견우와 직녀가 은하수를 사이에 두고 떨어져 지내다가 정해진 날에 만난다는 이야기다.']
+      ]
+    },
+    {
+      id:'mexico',name:'MEXICO',native:'멕시코',flag:'🇲🇽',
+      city:'Mexico City',timezone:'America/Mexico_City',color:0x8c7946,
+      legends:[
+        ['라 요로나','아이들을 찾아 울며 떠도는 여인','멕시코와 라틴아메리카 여러 지역에서 전해지는 유령 이야기다. 밤에 아이들을 찾아 울부짖는 여인의 모습으로 묘사된다.'],
+        ['케찰코아틀','깃털 달린 뱀의 신','메소아메리카 문화권에서 중요한 신격이다. 깃털 달린 뱀의 모습으로 표현된다.'],
+        ['포포카테페틀과 이스타시우아틀','두 화산에 얽힌 비극적인 사랑','멕시코의 두 화산을 연인에 비유하는 전설이다.']
+      ]
+    },
+    {
+      id:'greece',name:'GREECE',native:'그리스',flag:'🇬🇷',
+      city:'Athens',timezone:'Europe/Athens',color:0x9b9b8d,
+      legends:[
+        ['칼리칸차로이','크리스마스에 지상으로 올라오는 지하 요괴','그리스 민속에서 겨울철에 나타난다고 전해지는 장난스러운 요괴들이다.'],
+        ['베니아의 우물','한밤중 우물에서 나타나는 유령 기수','지역적으로 전해지는 유령 이야기로 소개되는 전승이다. 구체적인 기록과 지역 출처는 추가 확인이 필요하다.'],
+        ['드로술리테스','성벽 주변에 나타난다는 유령 군대','크레타섬 프랑고카스텔로 인근에서 전해지는 유령 군대 이야기다.']
+      ]
+    },
+    {
+      id:'uk',name:'UNITED KINGDOM',native:'영국',flag:'🇬🇧',
+      city:'London',timezone:'Europe/London',color:0x5c6672,
+      legends:[
+        ['블랙 셔크','붉은 눈을 가진 검은 유령 개','영국 이스트앵글리아 지역에서 전해지는 검은 개의 유령 전설이다.'],
+        ['울핏의 초록 아이들','정체불명의 땅에서 왔다는 초록색 피부의 남매','중세 영국에서 기록된 신비한 이야기다.'],
+        ['스프링힐드 잭','비정상적으로 높이 뛰어오르는 정체불명의 괴인','19세기 영국에서 목격담이 퍼진 괴이한 인물이다.']
+      ]
+    },
+    {
+      id:'usa',name:'UNITED STATES',native:'미국',flag:'🇺🇸',
+      city:'New York',timezone:'America/New_York',color:0x65735b,
+      legends:[
+        ['모스맨','붉은 눈과 거대한 날개를 가진 미확인 생물','미국 웨스트버지니아주 포인트 플레전트 지역의 현대 민속에서 유명해진 존재다.'],
+        ['저지 데빌','뉴저지 숲에 산다는 기괴한 괴물','뉴저지 파인 배런스 지역과 관련된 괴물 전설이다.'],
+        ['벨 위치','벨 가족을 괴롭혔다는 정체불명의 영혼','미국 테네시주의 벨 가족과 관련된 유명한 유령 이야기다.']
+      ]
+    },
+    {
+      id:'france',name:'FRANCE',native:'프랑스',flag:'🇫🇷',
+      city:'Paris',timezone:'Europe/Paris',color:0x8c777f,
+      legends:[
+        ['멜뤼진','특정한 날 뱀의 모습으로 변하는 여인','프랑스와 유럽 중세 전승에 등장하는 신비로운 여성이다.'],
+        ['게보당의 괴수','18세기 프랑스에서 사람들을 공포에 빠뜨린 짐승','18세기 프랑스 게보당 지역에서 벌어진 실제 사건과 민간 전승이 결합된 이야기다.'],
+        ['파리 카타콤베의 유령 전설','지하 납골당에 얽힌 괴담','파리 지하 납골당을 배경으로 여러 도시 괴담과 유령 이야기가 전해진다.']
+      ]
+    },
+    {
+      id:'egypt',name:'EGYPT',native:'이집트',flag:'🇪🇬',
+      city:'Cairo',timezone:'Africa/Cairo',color:0xb38a4b,
+      legends:[
+        ['파라오의 저주','왕의 무덤을 침범한 사람에게 내린다는 저주','고대 이집트의 무덤과 관련된 저주 이야기다.'],
+        ['아부 리글 마스루카','불에 탄 다리를 가진 유령','이집트 민속에서 소개되는 기이한 유령 이야기다.'],
+        ['시와 오아시스의 진','사막에 산다고 믿어지는 보이지 않는 존재','진은 이슬람 문화권의 전승에서 중요한 초자연적 존재다.']
+      ]
+    },
+    {
+      id:'arab',name:'ARAB WORLD',native:'아랍권',flag:'🌙',
+      city:'Riyadh',timezone:'Asia/Riyadh',color:0x8a8060,
+      legends:[
+        ['구울','사막과 무덤을 떠도는 괴물','아랍 민속과 문학에 등장하는 초자연적 존재다.'],
+        ['움 알 두와이스','아름다운 여성의 모습으로 나타나는 요괴','걸프 지역에서 알려진 민속 속 존재다.'],
+        ['알 바르하우트','악령이 머문다고 전해지는 지옥의 우물','예멘의 바르후트 우물과 관련된 전승이다.']
+      ]
     }
-  });
+    ];
 
-  // 새 비행 및 날갯짓
-  skyObjects.birds.forEach((bird,i) => {
-    if(!bird.visible) return;
+    // ======================================
+    // 2. UI
+    // ======================================
 
-    const data = bird.userData;
-    data.angle += data.speed*dt;
+    const ui = {
+      ko:{map:'지도',hall:'그랜드 홀',welcome:'박물관에 오신 것을 환영합니다',prompt:'전시물을 터치하거나 클릭하세요',region:'문화권',story:'전설 소개',move:'WASD 이동 · 마우스 시점 변경 · 모바일 조이스틱'},
+      en:{map:'MAP',hall:'GRAND HALL',welcome:'Welcome to the museum',prompt:'Touch or click an exhibit',region:'CULTURE',story:'THE LEGEND',move:'WASD Move · Mouse Look · Joystick'},
+      ja:{map:'地図',hall:'グランドホール',welcome:'博物館へようこそ',prompt:'展示物をタッチしてください',region:'文化圏',story:'伝説の紹介',move:'WASD移動 · マウス視点 · ジョイスティック'},
+      zh:{map:'地图',hall:'中央大厅',welcome:'欢迎来到博物馆',prompt:'点击展品',region:'文化区域',story:'传说介绍',move:'WASD移动 · 鼠标视角 · 摇杆'},
+      ar:{map:'الخريطة',hall:'القاعة الكبرى',welcome:'مرحباً بكم في المتحف',prompt:'المس المعروضات',region:'المنطقة الثقافية',story:'الأسطورة',move:'WASD · تحريك العصا · اسحب للنظر'},
+      es:{map:'MAPA',hall:'GRAN SALÓN',welcome:'Bienvenido al museo',prompt:'Toca una exhibición',region:'REGIÓN',story:'LA LEYENDA',move:'WASD · Ratón · Joystick'},
+      el:{map:'ΧΑΡΤΗΣ',hall:'ΜΕΓΑΛΗ ΑΙΘΟΥΣΑ',welcome:'Καλώς ήρθατε στο μουσείο',prompt:'Αγγίξτε ένα έκθεμα',region:'ΠΟΛΙΤΙΣΜΟΣ',story:'Ο ΜΥΘΟΣ',move:'WASD · Ποντίκι · Joystick'}
+    };
 
-    bird.position.x = Math.cos(data.angle)*data.radius;
-    bird.position.z = Math.sin(data.angle)*data.radius;
-    bird.rotation.y = -data.angle;
+    let language = 'ko';
+    let activeGallery = null;
+    let activeExhibit = null;
+    let playing = false;
+    let insideGalleryIndex = null;
 
-    const flap = Math.sin(elapsed*8+i)*.35;
-    data.leftWing.rotation.z = -Math.PI/2+flap;
-    data.rightWing.rotation.z = Math.PI/2-flap;
-  });
+    const isMobile =
+      matchMedia('(pointer:coarse)').matches ||
+      'ontouchstart' in window;
 
-  // 비행기 이동
-  const airplane = skyObjects.airplane;
+    if(isMobile) document.body.classList.add('touch-device');
 
-  if(airplane && airplane.visible) {
-    airplane.position.x += 2.5*dt;
+    // ======================================
+    // 3. THREE SETUP
+    // ======================================
 
-    if(airplane.position.x>75) {
-      airplane.position.x=-75;
+    let scene, camera, renderer;
+    let ambientLight, sunLight;
+
+    const exhibitMeshes = [];
+    const doorMeshes = [];
+    const galleryObjects = [];
+
+    let yaw = Math.PI;
+    let pitch = 0;
+
+    const keys = {};
+    const movement = new THREE.Vector2();
+
+    const joystick = document.getElementById('joystick');
+    const stick = document.getElementById('stick');
+
+    let joystickPointer = null;
+    let lookPointer = null;
+    let lastLookX = 0;
+    let lastLookY = 0;
+    let touchStartX = 0;
+    let touchStartY = 0;
+    let touchStartTime = 0;
+    let lookMoved = false;
+
+    const raycaster = new THREE.Raycaster();
+    const center = new THREE.Vector2();
+
+    const gold = new THREE.MeshStandardMaterial({
+      color:0xb3945d,metalness:.65,roughness:.35
+    });
+
+    const marble = new THREE.MeshStandardMaterial({
+      color:0x77747a,roughness:.35
+    });
+
+    const darkStone = new THREE.MeshStandardMaterial({
+      color:0x25252b,roughness:.65
+    });
+
+    function box(w,h,d,material,x,y,z,parent=scene) {
+      const mesh = new THREE.Mesh(
+        new THREE.BoxGeometry(w,h,d),material
+      );
+      mesh.position.set(x,y,z);
+      mesh.castShadow = !isMobile;
+      mesh.receiveShadow = !isMobile;
+      parent.add(mesh);
+      return mesh;
     }
-  }
 
-  // 별 반짝임
-  skyObjects.stars.forEach((stars,i) => {
-    if(!stars.visible) return;
+    function cylinder(rt,rb,h,material,x,y,z,parent=scene) {
+      const mesh = new THREE.Mesh(
+        new THREE.CylinderGeometry(rt,rb,h,20),material
+      );
+      mesh.position.set(x,y,z);
+      mesh.castShadow = !isMobile;
+      parent.add(mesh);
+      return mesh;
+    }
 
-    stars.material.opacity =
-      .65+Math.sin(elapsed*2+i)*.25;
-  });
+    function makeText(text,x,y,z,parent=scene) {
+      const canvas = document.createElement('canvas');
+      canvas.width = 1024;
+      canvas.height = 256;
 
-  // 별똥별
-  skyObjects.meteors.forEach(meteor => {
-    if(!meteor.visible) return;
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#ead6a9';
+      ctx.font = 'bold 60px Georgia, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(text,512,145);
 
-    const data = meteor.userData;
+      const texture = new THREE.CanvasTexture(canvas);
+      const sprite = new THREE.Sprite(
+        new THREE.SpriteMaterial({
+          map:texture,transparent:true,depthWrite:false
+        })
+      );
 
-    if(!data.active) {
-      data.delay -= dt;
+      sprite.position.set(x,y,z);
+      sprite.scale.set(8,2,1);
+      parent.add(sprite);
+      return sprite;
+    }
 
-      if(data.delay<=0) {
-        data.active = true;
-        data.life = 1;
+    function createWorld() {
+      if (!window.WebGLRenderingContext) {
+        throw new Error('이 브라우저에서는 WebGL을 사용할 수 없습니다. 최신 브라우저에서 다시 열어 주세요.');
+      }
+      scene = new THREE.Scene();
+      scene.background = new THREE.Color(0x11151e);
+      scene.fog = new THREE.Fog(0x11151e,45,125);
+
+      camera = new THREE.PerspectiveCamera(
+        70,innerWidth/innerHeight,.1,250
+      );
+      camera.position.set(0,1.7,0);
+      camera.rotation.order = 'YXZ';
+
+      renderer = new THREE.WebGLRenderer({
+        antialias:!isMobile,
+        powerPreference:'high-performance'
+      });
+
+      renderer.setSize(innerWidth,innerHeight);
+      renderer.setPixelRatio(Math.min(devicePixelRatio,1.7));
+      renderer.shadowMap.enabled = !isMobile;
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = 1.15;
+
+      document.body.appendChild(renderer.domElement);
+
+      ambientLight = new THREE.HemisphereLight(
+        0xffffff,0xdedede,1.75
+      );
+      scene.add(ambientLight);
+
+      sunLight = new THREE.DirectionalLight(0xffffff,1.55);
+      sunLight.position.set(20,35,10);
+      sunLight.castShadow = !isMobile;
+      scene.add(sunLight);
+
+      createGrandHall();
+      createGalleries();
+    }
+
+    // ======================================
+    // 4. GRAND HALL SKYLIGHT
+    // ======================================
+
+    let skyGroup;
+    let skyMaterial;
+    let skyMode = '';
+    let skyHour = 12;
+
+    const skyObjects = {
+      clouds:[],
+      birds:[],
+      airplane:null,
+      stars:[],
+      moon:null,
+      meteors:[]
+    };
+
+    function createGrandHall() {
+      const floor = new THREE.Mesh(
+        new THREE.CircleGeometry(60,72),
+        new THREE.MeshStandardMaterial({
+          color:0xf1f1ef,roughness:.78
+        })
+      );
+
+      floor.rotation.x = -Math.PI/2;
+      scene.add(floor);
+
+      for(const r of [8,10,13,16]) {
+        const ring = new THREE.Mesh(
+          new THREE.RingGeometry(r-.06,r+.06,72),
+          gold
+        );
+        ring.rotation.x = -Math.PI/2;
+        ring.position.y = .03;
+        scene.add(ring);
+      }
+
+      cylinder(4.3,4.3,.18,gold,0,.15,0);
+      cylinder(3.9,3.9,.19,darkStone,0,.25,0);
+
+      // 그랜드홀 중앙 주변의 장식 기둥은 배치하지 않는다.
+
+      // 그랜드홀 천장: 중앙의 작은 유리돔 부분만 하늘이 보이도록 개구부를 둔다.
+      const ceilingShape = new THREE.Shape();
+      ceilingShape.absarc(0,0,24,0,Math.PI*2,false);
+      const ceilingOpening = new THREE.Path();
+      ceilingOpening.absarc(0,0,7.5,0,Math.PI*2,true);
+      ceilingShape.holes.push(ceilingOpening);
+
+      const grandCeiling = new THREE.Mesh(
+        new THREE.ShapeGeometry(ceilingShape,64),
+        new THREE.MeshStandardMaterial({
+          color:0xf7f7f5,
+          roughness:.92,
+          side:THREE.DoubleSide
+        })
+      );
+      grandCeiling.rotation.x = -Math.PI/2;
+      grandCeiling.position.y = 9;
+      scene.add(grandCeiling);
+
+      // 천창 테두리
+      const frame = new THREE.Mesh(
+        new THREE.TorusGeometry(7.5,.22,12,96),
+        gold
+      );
+
+      frame.rotation.x = Math.PI/2;
+      frame.position.y = 9;
+      scene.add(frame);
+
+      // 돔의 곡선 프레임
+      for(let i=0;i<12;i++) {
+        const angle = i*Math.PI/12;
+        const points = [];
+
+        for(let j=0;j<=48;j++) {
+          const t = j/48*Math.PI;
+          points.push(new THREE.Vector3(
+            Math.cos(t)*7.5,
+            Math.sin(t)*7.5,
+            0
+          ));
+        }
+
+        const geometry = new THREE.TubeGeometry(
+          new THREE.CatmullRomCurve3(points),
+          48,.055,6,false
+        );
+
+        const rib = new THREE.Mesh(geometry,gold);
+        rib.rotation.y = angle;
+        rib.position.y = 9;
+        scene.add(rib);
+      }
+
+      // 투명 유리 돔
+      const glass = new THREE.Mesh(
+        new THREE.SphereGeometry(
+          7.5,48,24,0,Math.PI*2,0,Math.PI/2
+        ),
+        new THREE.MeshPhysicalMaterial({
+          color:0xdceeff,
+          transparent:true,
+          opacity:.035,
+          roughness:.05,
+          metalness:.05,
+          depthWrite:false,
+          side:THREE.DoubleSide
+        })
+      );
+
+      glass.position.y = 9;
+      glass.renderOrder = 2;
+      scene.add(glass);
+
+      createDynamicSky();
+    }
+
+    // ======================================
+    // 5. DYNAMIC SKY
+    // ======================================
+
+    function createDynamicSky() {
+      skyGroup = new THREE.Group();
+      scene.add(skyGroup);
+
+      skyMaterial = new THREE.MeshBasicMaterial({
+        color:0x79b9ed,
+        side:THREE.BackSide,
+        fog:false,
+        depthWrite:false
+      });
+
+      const dome = new THREE.Mesh(
+        new THREE.SphereGeometry(
+          110,48,24,0,Math.PI*2,0,Math.PI/2
+        ),
+        skyMaterial
+      );
+
+      dome.position.y = 8;
+      skyGroup.add(dome);
+
+      createClouds();
+      createBirds();
+      createAirplane();
+      createMoon();
+      createStars();
+      createMeteors();
+
+      updateSkyTime();
+    }
+
+    // ======================================
+    // CLOUDS
+    // ======================================
+
+    function createClouds() {
+      const cloudMaterial = new THREE.MeshBasicMaterial({
+        color:0xffffff,
+        transparent:true,
+        opacity:.85,
+        depthWrite:false,
+        fog:false
+      });
+
+      const cloudGeometry = new THREE.SphereGeometry(1,10,8);
+
+      for(let i=0;i<22;i++) {
+        const cloud = new THREE.Group();
+        const pieces = 4+Math.floor(Math.random()*4);
+
+        for(let j=0;j<pieces;j++) {
+          const puff = new THREE.Mesh(
+            cloudGeometry,cloudMaterial.clone()
+          );
+
+          puff.position.set(
+            (j-pieces/2)*2.2,
+            Math.random()*1.2,
+            Math.random()*1.5
+          );
+
+          puff.scale.set(
+            2+Math.random()*1.5,
+            1+Math.random(),
+            1.5+Math.random()
+          );
+
+          cloud.add(puff);
+        }
+
+        const angle = Math.random()*Math.PI*2;
+        const radius = 15+Math.random()*40;
+
+        cloud.position.set(
+          Math.cos(angle)*radius,
+          25+Math.random()*30,
+          Math.sin(angle)*radius
+        );
+
+        cloud.userData.speed = .4+Math.random()*.5;
+
+        skyGroup.add(cloud);
+        skyObjects.clouds.push(cloud);
+      }
+    }
+
+    // ======================================
+    // BIRDS
+    // ======================================
+
+    function createBirds() {
+      const material = new THREE.MeshBasicMaterial({
+        color:0x343c49,
+        side:THREE.DoubleSide,
+        fog:false
+      });
+
+      for(let i=0;i<8;i++) {
+        const bird = new THREE.Group();
+
+        const leftWing = new THREE.Mesh(
+          new THREE.ConeGeometry(.7,2,3),material
+        );
+
+        leftWing.rotation.z = -Math.PI/2;
+        leftWing.position.x = -.65;
+
+        const rightWing = leftWing.clone();
+        rightWing.rotation.z = Math.PI/2;
+        rightWing.position.x = .65;
+
+        bird.add(leftWing,rightWing);
+
+        const angle = Math.random()*Math.PI*2;
+        const radius = 15+Math.random()*25;
+
+        bird.position.set(
+          Math.cos(angle)*radius,
+          23+Math.random()*12,
+          Math.sin(angle)*radius
+        );
+
+        bird.userData = {
+          angle,radius,
+          speed:.08+Math.random()*.06,
+          leftWing,rightWing
+        };
+
+        skyGroup.add(bird);
+        skyObjects.birds.push(bird);
+      }
+    }
+
+    // ======================================
+    // AIRPLANE
+    // ======================================
+
+    function createAirplane() {
+      const airplane = new THREE.Group();
+
+      const white = new THREE.MeshBasicMaterial({
+        color:0xf4f4f4,fog:false
+      });
+
+      const body = new THREE.Mesh(
+        new THREE.CylinderGeometry(.25,.25,4,8),white
+      );
+      body.rotation.x = Math.PI/2;
+      airplane.add(body);
+
+      const wings = new THREE.Mesh(
+        new THREE.BoxGeometry(5,.08,.65),white
+      );
+      airplane.add(wings);
+
+      const tail = new THREE.Mesh(
+        new THREE.BoxGeometry(1.6,.08,.4),white
+      );
+      tail.position.z = 1.6;
+      airplane.add(tail);
+
+      const fin = new THREE.Mesh(
+        new THREE.BoxGeometry(.08,.8,.6),white
+      );
+      fin.position.set(0,.4,1.6);
+      airplane.add(fin);
+
+      airplane.position.set(-65,45,-30);
+      airplane.scale.setScalar(.8);
+
+      skyGroup.add(airplane);
+      skyObjects.airplane = airplane;
+    }
+
+    // ======================================
+    // MOON
+    // ======================================
+
+    function createMoon() {
+      const moon = new THREE.Group();
+
+      const surface = new THREE.Mesh(
+        new THREE.SphereGeometry(5,32,24),
+        new THREE.MeshBasicMaterial({
+          color:0xffefc6,fog:false
+        })
+      );
+
+      moon.add(surface);
+
+      const glow = new THREE.Mesh(
+        new THREE.SphereGeometry(6.8,32,24),
+        new THREE.MeshBasicMaterial({
+          color:0xffedb4,
+          transparent:true,
+          opacity:.12,
+          depthWrite:false,
+          fog:false
+        })
+      );
+
+      moon.add(glow);
+
+      // 천창에서 보이도록 달을 위쪽에 배치
+      moon.position.set(12,65,-18);
+
+      skyGroup.add(moon);
+      skyObjects.moon = moon;
+    }
+
+    // ======================================
+    // STARS
+    // ======================================
+
+    function createStars() {
+      const positions = [];
+
+      for(let i=0;i<650;i++) {
+        const theta = Math.random()*Math.PI*2;
+        const phi = Math.random()*Math.PI*.43;
+        const radius = 95;
+
+        positions.push(
+          Math.sin(phi)*Math.cos(theta)*radius,
+          Math.cos(phi)*radius+8,
+          Math.sin(phi)*Math.sin(theta)*radius
+        );
+      }
+
+      const geometry = new THREE.BufferGeometry();
+
+      geometry.setAttribute(
+        'position',
+        new THREE.Float32BufferAttribute(positions,3)
+      );
+
+      const material = new THREE.PointsMaterial({
+        color:0xffffff,
+        size:.85,
+        transparent:true,
+        opacity:.9,
+        sizeAttenuation:true,
+        fog:false
+      });
+
+      const stars = new THREE.Points(geometry,material);
+      skyGroup.add(stars);
+      skyObjects.stars.push(stars);
+    }
+
+    // ======================================
+    // SHOOTING STARS
+    // ======================================
+
+    function createMeteors() {
+      const material = new THREE.LineBasicMaterial({
+        color:0xcceeff,
+        transparent:true,
+        opacity:0,
+        fog:false
+      });
+
+      for(let i=0;i<3;i++) {
+        const geometry = new THREE.BufferGeometry()
+          .setFromPoints([
+            new THREE.Vector3(0,0,0),
+            new THREE.Vector3(-5,3,0)
+          ]);
+
+        const meteor = new THREE.Line(
+          geometry,material.clone()
+        );
 
         meteor.position.set(
           Math.random()*40-20,
           55+Math.random()*25,
           Math.random()*40-20
         );
-      }
-    } else {
-      data.life -= dt*1.5;
 
-      meteor.position.x += 22*dt;
-      meteor.position.y -= 12*dt;
+        meteor.userData = {
+          active:false,
+          life:0,
+          delay:8+Math.random()*25
+        };
 
-      meteor.material.opacity =
-        Math.max(0,data.life);
-
-      if(data.life<=0) {
-        data.active = false;
-        data.delay = 12+Math.random()*30;
-        meteor.material.opacity = 0;
+        skyGroup.add(meteor);
+        skyObjects.meteors.push(meteor);
       }
     }
-  });
-}
 
-// ======================================
-// 7.5 KOREAN PAVILION (KOREA ONLY)
-// ======================================
+    // ======================================
+    // 6. LOCAL SKY TIME
+    // ======================================
 
-function createDancheongTexture() {
-  const canvas = document.createElement('canvas');
-  canvas.width = 512;
-  canvas.height = 128;
-  const ctx = canvas.getContext('2d');
-  ctx.fillStyle = '#285748';
-  ctx.fillRect(0, 0, canvas.width, canvas.height);
-  ctx.fillStyle = '#a83228';
-  ctx.fillRect(0, 0, canvas.width, 18);
-  ctx.fillRect(0, 110, canvas.width, 18);
-  for (let i = 0; i < 8; i++) {
-    const x = 32 + i * 64;
-    ctx.fillStyle = '#d5ae56';
-    ctx.beginPath();
-    ctx.arc(x, 64, 22, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.fillStyle = '#24577b';
-    ctx.beginPath();
-    ctx.arc(x, 64, 15, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.fillStyle = '#b7352c';
-    ctx.beginPath();
-    ctx.arc(x, 64, 8, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.fillStyle = '#f2e7cf';
-    ctx.beginPath();
-    ctx.arc(x, 64, 3, 0, Math.PI * 2);
-    ctx.fill();
-  }
-  const texture = new THREE.CanvasTexture(canvas);
-  texture.wrapS = THREE.RepeatWrapping;
-  texture.wrapT = THREE.ClampToEdgeWrapping;
-  return texture;
-}
-
-function createKoreanSoseulGate(group) {
-  const gate = new THREE.Group();
-  const z = -8.35;
-  const wood = new THREE.MeshStandardMaterial({ color:0x6f2b22, roughness:.76 });
-  const darkWood = new THREE.MeshStandardMaterial({ color:0x39261f, roughness:.82 });
-  const stone = new THREE.MeshStandardMaterial({ color:0x88857d, roughness:.9 });
-  const roof = new THREE.MeshStandardMaterial({ color:0x292d31, roughness:.68, metalness:.08 });
-  const dancheong = new THREE.MeshStandardMaterial({ map:createDancheongTexture(), roughness:.62 });
-  const goldTrim = new THREE.MeshStandardMaterial({ color:0xd2aa55, metalness:.55, roughness:.38 });
-  const lanternRed = new THREE.MeshStandardMaterial({ color:0xb83229, emissive:0x35100b, roughness:.5 });
-  const lanternBlue = new THREE.MeshStandardMaterial({ color:0x28577b, emissive:0x0d1b2a, roughness:.5 });
-
-  // 전통 목조 기둥과 주춧돌
-  [-4.7, 4.7].forEach(x => {
-    box(1.0,.42,1.0,stone,x,.22,z,gate);
-    cylinder(.29,.35,6.15,wood,x,3.45,z,gate);
-    box(.82,.28,.82,dancheong,x,6.62,z,gate);
-    box(1.35,.22,.72,darkWood,x,6.95,z,gate);
-  });
-
-  // 입구 양옆의 낮은 담장
-  [-7.1, 7.1].forEach(x => {
-    box(2.2,1.0,.42,stone,x,.5,z,gate);
-    box(2.2,2.0,.32,new THREE.MeshStandardMaterial({color:0xe8e0d2,roughness:.95}),x,2.0,z,gate);
-    box(2.45,.24,.52,dancheong,x,3.18,z,gate);
-    cylinder(.2,.25,3.8,wood,x,5.0,z,gate);
-  });
-
-  // 솟을대문 지붕과 처마
-  const frontRoof = box(11.8,.34,2.45,roof,0,7.18,z-.55,gate);
-  frontRoof.rotation.x = .28;
-  const backRoof = box(11.8,.34,2.45,roof,0,7.18,z+.55,gate);
-  backRoof.rotation.x = -.28;
-  const ridge = new THREE.CatmullRomCurve3([
-    new THREE.Vector3(-6.1,7.72,z),
-    new THREE.Vector3(-3.0,7.95,z),
-    new THREE.Vector3(0,8.02,z),
-    new THREE.Vector3(3.0,7.95,z),
-    new THREE.Vector3(6.1,7.72,z)
-  ]);
-  gate.add(new THREE.Mesh(new THREE.TubeGeometry(ridge,32,.16,8,false),roof));
-  const eaves = new THREE.CatmullRomCurve3([
-    new THREE.Vector3(-6.25,7.2,z-1.7),
-    new THREE.Vector3(-3.1,6.92,z-1.75),
-    new THREE.Vector3(0,6.86,z-1.78),
-    new THREE.Vector3(3.1,6.92,z-1.75),
-    new THREE.Vector3(6.25,7.2,z-1.7)
-  ]);
-  gate.add(new THREE.Mesh(new THREE.TubeGeometry(eaves,32,.12,8,false),wood));
-  box(9.7,.34,.32,dancheong,0,6.72,z-.05,gate);
-
-  // 한국 전시관 전용 현판: 짙은 목재 바탕과 금색 테두리, KOREA 표기
-  const signCanvas = document.createElement('canvas');
-  signCanvas.width = 1024;
-  signCanvas.height = 256;
-  const signCtx = signCanvas.getContext('2d');
-  signCtx.fillStyle = '#38231d';
-  signCtx.fillRect(0,0,1024,256);
-  signCtx.strokeStyle = '#d6b56f';
-  signCtx.lineWidth = 14;
-  signCtx.strokeRect(20,18,984,220);
-  signCtx.strokeStyle = '#8e342b';
-  signCtx.lineWidth = 5;
-  signCtx.strokeRect(39,37,946,182);
-  signCtx.fillStyle = '#f2dfb3';
-  signCtx.textAlign = 'center';
-  signCtx.textBaseline = 'middle';
-  signCtx.font = 'bold 112px Georgia, serif';
-  signCtx.fillText('KOREA',512,112);
-  signCtx.font = 'bold 38px sans-serif';
-  signCtx.fillStyle = '#d6b56f';
-  signCtx.fillText('한국 전시관',512,198);
-  const signTexture = new THREE.CanvasTexture(signCanvas);
-  signTexture.colorSpace = THREE.SRGBColorSpace;
-  const signMaterial = new THREE.MeshStandardMaterial({map:signTexture,roughness:.58});
-  box(4.25,1.12,.24,darkWood,0,7.55,z-2.05,gate);
-  box(4.0,.94,.08,signMaterial,0,7.55,z-2.16,gate);
-  box(4.12,.07,.12,goldTrim,0,8.12,z-2.22,gate);
-  box(4.12,.07,.12,goldTrim,0,6.98,z-2.22,gate);
-
-  // 좌우 청사초롱
-  [-5.45,5.45].forEach(x => {
-    box(.07,.45,.07,darkWood,x,4.45,z-1.0,gate);
-    cylinder(.2,.2,.28,lanternBlue,x,4.12,z-1.0,gate);
-    cylinder(.2,.2,.28,lanternRed,x,3.83,z-1.0,gate);
-    cylinder(.045,.09,.18,goldTrim,x,3.6,z-1.0,gate);
-  });
-
-  // 실제로 열리는 좌우 양개형 문짝.
-  // 자동문 상단 평행 레일 2개
-const railMaterial = new THREE.MeshStandardMaterial({
-  color:0x39261f,
-  metalness:.35,
-  roughness:.55
-});
-
-const railGold = new THREE.MeshStandardMaterial({
-  color:0xd2aa55,
-  metalness:.5,
-  roughness:.4
-});
-
-// 첫 번째 레일
-box(9.2,.13,.16,railMaterial,0,5.35,z-.25,gate);
-
-// 두 번째 레일
-box(9.2,.13,.16,railMaterial,0,5.65,z-.25,gate);
-
-// 레일 장식
-[-4.2,4.2].forEach(x => {
-  box(.22,.18,.22,railGold,x,5.5,z-.25,gate);
-});
-const doorWood = new THREE.MeshStandardMaterial({
-  color:0x6f2b22,
-  roughness:.76
-});
-
-const doorDark = new THREE.MeshStandardMaterial({
-  color:0x39261f,
-  roughness:.82
-});
-
-const doorRed = new THREE.MeshStandardMaterial({
-  color:0x7b3028,
-  roughness:.72
-});
-
-const doorGold = new THREE.MeshStandardMaterial({
-  color:0xd2aa55,
-  metalness:.45,
-  roughness:.42
-});
-  const pivots = [];
-  const leaves = [];
-  const hingeX = [-4.42,4.42];
-  const directions = [1,-1];
-
-  for(let side=0; side<2; side++) {
-    const pivot = new THREE.Group();
-    pivot.position.set(hingeX[side],0,z-.08);
-    gate.add(pivot);
-    pivots.push(pivot);
-
-    const dir = directions[side];
-    const width = 4.38;
-    const centerX = dir*width/2;
-
-    // 문짝 본체는 raycast 대상으로 등록한다.
-    const panel = box(width,4.95,.24,doorWood,centerX,2.52,0,pivot);
-    panel.userData.isKoreanGateDoor = true;
-    doorMeshes.push(panel);
-    leaves.push(panel);
-
-    // 안쪽 붉은 판과 테두리
-    box(width-.34,4.58,.08,doorRed,centerX,2.52,dir*.145,pivot);
-    box(.16,4.82,.12,doorDark,dir*.12,2.52,dir*.22,pivot);
-    box(.16,4.82,.12,doorDark,dir*(width-.12),2.52,dir*.22,pivot);
-    box(width-.18,.16,.12,doorDark,centerX,.16,dir*.22,pivot);
-    box(width-.18,.16,.12,doorDark,centerX,4.88,dir*.22,pivot);
-
-    // 전통 창살을 연상시키는 격자 장식
-    for(let k=1;k<=5;k++) {
-      const lx = dir*(k*width/6);
-      box(.055,3.9,.055,doorGold,lx,2.55,dir*.235,pivot);
-    }
-    [1.35,2.55,3.72].forEach(y => {
-      box(width-.42,.055,.055,doorGold,centerX,y,dir*.235,pivot);
-    });
-
-    // 문 중앙의 원형 손잡이
-    const handle = new THREE.Mesh(new THREE.TorusGeometry(.16,.045,8,20),doorGold);
-    handle.position.set(-dir*.22,2.45,dir*.3);
-    pivot.add(handle);
-  }
-
-  group.add(gate);
-return {
-  pivots,
-  leaves,
-  openProgress:0,
-  targetOpen:false,
-
-  get isOpen() {
-    return this.openProgress >= .92;
-  },
-
-  update(dt) {
-    const target = this.targetOpen ? 1 : 0;
-
-    this.openProgress = THREE.MathUtils.damp(
-      this.openProgress,
-      target,
-      5.5,
-      dt
-    );
-
-    // 자동문 좌우 이동
-    const slideDistance = 4.5;
-    const offset = this.openProgress * slideDistance;
-
-    this.pivots[0].position.x = -4.42 - offset;
-    this.pivots[1].position.x = 4.42 + offset;
-  },
-
-  toggle() {
-    this.targetOpen = !this.targetOpen;
-  }
-};
-toggle() {
-  this.targetOpen = !this.targetOpen;
-}
-};
-}
-
-function registerKoreanExhibit(root, galleryIndex, legendIndex) {
-  root.traverse(object => {
-    if (object.isMesh) {
-      object.userData.gallery = galleryIndex;
-      object.userData.legend = legendIndex;
-      exhibitMeshes.push(object);
-    }
-  });
-}
-
-function createKoreanExhibit(legendIndex, x, z, galleryIndex, parent) {
-  const root = new THREE.Group();
-  root.position.set(x, 1.0, z);
-
-  if (legendIndex === 0) {
-    // 장산범: 흰 호랑이의 몸체와 길게 흐르는 털, 안개 고리.
-    const white = new THREE.MeshStandardMaterial({color:0xf0f3f5,roughness:.58});
-    const silver = new THREE.MeshStandardMaterial({color:0xcbd7df,roughness:.72});
-    const eyes = new THREE.MeshStandardMaterial({color:0x9cf2ff,emissive:0x35aabb,emissiveIntensity:1.2});
-    const mist = new THREE.MeshStandardMaterial({color:0xc4d9e8,transparent:true,opacity:.25,depthWrite:false});
-    const body = new THREE.Mesh(new THREE.SphereGeometry(.62,20,16),white);
-    body.scale.set(1.25,.72,1.65);
-    body.position.set(0,.72,.08);
-    root.add(body);
-    const head = new THREE.Mesh(new THREE.SphereGeometry(.38,20,16),white);
-    head.position.set(0,1.02,-.68);
-    root.add(head);
-    const muzzle = new THREE.Mesh(new THREE.SphereGeometry(.2,16,12),silver);
-    muzzle.scale.set(1,.65,.75);
-    muzzle.position.set(0,.88,-.98);
-    root.add(muzzle);
-    [-.15,.15].forEach(ex => {
-      const eye = new THREE.Mesh(new THREE.SphereGeometry(.055,12,10),eyes);
-      eye.position.set(ex,1.06,-1.015);
-      root.add(eye);
-    });
-    [-.25,.25].forEach(ex => {
-      const ear = new THREE.Mesh(new THREE.ConeGeometry(.12,.28,10),silver);
-      ear.position.set(ex,1.34,-.63);
-      root.add(ear);
-    });
-    [[-.38,-.42],[.38,-.42],[-.38,.48],[.38,.48]].forEach(([lx,lz]) => {
-      const leg = new THREE.Mesh(new THREE.CylinderGeometry(.11,.14,.58,12),white);
-      leg.position.set(lx,.34,lz);
-      root.add(leg);
-    });
-    const tailCurve = new THREE.CatmullRomCurve3([
-      new THREE.Vector3(0,.7,.62),new THREE.Vector3(.28,.9,1.0),
-      new THREE.Vector3(.1,1.3,1.18),new THREE.Vector3(-.12,1.45,1.02)
-    ]);
-    root.add(new THREE.Mesh(new THREE.TubeGeometry(tailCurve,24,.085,8,false),silver));
-    for(let i=0;i<7;i++) {
-      const a=i/7*Math.PI*2;
-      const curve=new THREE.CatmullRomCurve3([
-        new THREE.Vector3(Math.cos(a)*.25,.95,-.25),
-        new THREE.Vector3(Math.cos(a)*.55,.78,.15),
-        new THREE.Vector3(Math.cos(a)*.48,.35,.68)
-      ]);
-      root.add(new THREE.Mesh(new THREE.TubeGeometry(curve,16,.045,6,false),silver));
-    }
-    const mistRing = new THREE.Mesh(new THREE.TorusGeometry(.82,.1,10,36),mist);
-    mistRing.rotation.x=Math.PI/2;
-    mistRing.position.y=.22;
-    root.add(mistRing);
-  } else if (legendIndex === 1) {
-    // 아랑각: 창살 배경과 한복을 입은 여인의 형상.
-    const lattice = new THREE.MeshStandardMaterial({color:0x65472f,roughness:.82});
-    const paper = new THREE.MeshStandardMaterial({color:0xf0e7d5,transparent:true,opacity:.48,roughness:.95});
-    const skirtMat = new THREE.MeshStandardMaterial({color:0x385c7b,roughness:.68});
-    const topMat = new THREE.MeshStandardMaterial({color:0xe9e1d4,roughness:.7});
-    const red = new THREE.MeshStandardMaterial({color:0x9d302b,roughness:.6});
-    const hair = new THREE.MeshStandardMaterial({color:0x1d1a1b,roughness:.75});
-    box(1.7,2.35,.06,paper,0,1.2,.52,root);
-    for(let i=-3;i<=3;i++) box(.045,2.35,.09,lattice,i*.25,1.2,.48,root);
-    for(let i=0;i<=6;i++) box(1.7,.045,.09,lattice,0,.12+i*.36,.48,root);
-    const skirt = new THREE.Mesh(new THREE.CylinderGeometry(.22,.72,1.25,24),skirtMat);
-    skirt.position.set(0,.68,0);
-    root.add(skirt);
-    const torso = new THREE.Mesh(new THREE.CylinderGeometry(.18,.25,.48,18),topMat);
-    torso.position.set(0,1.48,0);
-    root.add(torso);
-    const head = new THREE.Mesh(new THREE.SphereGeometry(.22,18,14),new THREE.MeshStandardMaterial({color:0xe2c6ad,roughness:.8}));
-    head.position.set(0,1.9,0);
-    root.add(head);
-    const hairCap = new THREE.Mesh(new THREE.SphereGeometry(.24,18,12),hair);
-    hairCap.scale.set(1,.55,1);
-    hairCap.position.set(0,2.02,-.04);
-    root.add(hairCap);
-    const bun = new THREE.Mesh(new THREE.SphereGeometry(.13,14,12),hair);
-    bun.position.set(0,2.08,.18);
-    root.add(bun);
-    [-.27,.27].forEach((sx,i) => {
-      const sleeve = new THREE.Mesh(new THREE.CylinderGeometry(.08,.15,.58,12),topMat);
-      sleeve.position.set(sx,1.48,0);
-      sleeve.rotation.z=i===0?.48:-.48;
-      root.add(sleeve);
-    });
-    const ribbon = new THREE.Mesh(new THREE.BoxGeometry(.08,.48,.055),red);
-    ribbon.position.set(.07,1.34,-.22);
-    ribbon.rotation.z=-.18;
-    root.add(ribbon);
-  } else {
-    // 선녀와 나무꾼: 선녀의 형상과 하늘로 휘어 오르는 날개옷.
-    const robe = new THREE.MeshStandardMaterial({color:0xf0e8dc,roughness:.58,metalness:.05});
-    const silk = new THREE.MeshStandardMaterial({color:0xd8e9f2,transparent:true,opacity:.8,roughness:.45});
-    const goldSilk = new THREE.MeshStandardMaterial({color:0xd6b66f,metalness:.35,roughness:.42});
-    const skirt = new THREE.Mesh(new THREE.ConeGeometry(.62,1.25,24),robe);
-    skirt.position.y=.68;
-    root.add(skirt);
-    const torso = new THREE.Mesh(new THREE.CylinderGeometry(.18,.25,.48,18),robe);
-    torso.position.y=1.48;
-    root.add(torso);
-    const head = new THREE.Mesh(new THREE.SphereGeometry(.22,18,14),new THREE.MeshStandardMaterial({color:0xe6cbb1,roughness:.78}));
-    head.position.y=1.88;
-    root.add(head);
-    const hair = new THREE.Mesh(new THREE.SphereGeometry(.24,18,12),new THREE.MeshStandardMaterial({color:0x24212a,roughness:.72}));
-    hair.scale.set(1,.6,1);
-    hair.position.set(0,2.0,-.02);
-    root.add(hair);
-    [-1,1].forEach(dir => {
-      const wingCurve = new THREE.CatmullRomCurve3([
-        new THREE.Vector3(dir*.12,.55,0),
-        new THREE.Vector3(dir*.72,.95,.08),
-        new THREE.Vector3(dir*.95,1.62,-.08),
-        new THREE.Vector3(dir*.42,2.2,-.18)
-      ]);
-      root.add(new THREE.Mesh(new THREE.TubeGeometry(wingCurve,28,.11,10,false),silk));
-      const ribbonCurve = new THREE.CatmullRomCurve3([
-        new THREE.Vector3(dir*.16,.62,-.05),
-        new THREE.Vector3(dir*.62,1.15,-.2),
-        new THREE.Vector3(dir*.78,1.82,.12),
-        new THREE.Vector3(dir*.3,2.28,0)
-      ]);
-      root.add(new THREE.Mesh(new THREE.TubeGeometry(ribbonCurve,28,.045,8,false),goldSilk));
-    });
-    const orb = new THREE.Mesh(new THREE.SphereGeometry(.15,16,12),new THREE.MeshStandardMaterial({color:0xfff2cf,emissive:0xd9b66a,emissiveIntensity:1.1}));
-    orb.position.set(0,2.22,0);
-    root.add(orb);
-  }
-
-  parent.add(root);
-  registerKoreanExhibit(root, galleryIndex, legendIndex);
-  return root;
-}
-
-// ======================================
-// 8. CULTURE GALLERIES
-// ======================================
-
-function createGalleries() {
-  const exhibitColors = [
-    0x98794e,0x9e8062,0x667c87
-  ];
-
-  galleries.forEach((g,index) => {
-    const angle = index*Math.PI*2/galleries.length;
-    const radius = 29;
-
-    const group = new THREE.Group();
-    group.position.set(
-      Math.sin(angle)*radius,
-      0,
-      Math.cos(angle)*radius
-    );
-    group.rotation.y = angle;
-    scene.add(group);
-
-    // 전시관 바닥 재질을 먼저 생성한 뒤 바닥 메시에 적용한다.
-    const galleryFloorMat = new THREE.MeshStandardMaterial({
-      color:0xf4f4f1,
-      roughness:.72,
-      metalness:0
-    });
-
-    box(
-      17,.35,17,
-      galleryFloorMat,
-      0,.05,0,group
-    );
-
-// 모든 전시관의 천장을 확장하여 외부 하늘이 보이지 않도록 한다.
-const galleryCeilingMat = new THREE.MeshStandardMaterial({
-  color:0xffffff,
-  roughness:.92,
-  metalness:0,
-  side:THREE.DoubleSide
-});
-
-// 기존 18x18에서 22x22로 확장
-box(27,.5,27,galleryCeilingMat,0,7.0,0,group);
-
-    // WHITE CUBE: 장식 몰딩 없이 매끈한 무광 백색 벽과 단순한 전시 받침대.
-    const wallMat = new THREE.MeshStandardMaterial({
-      color:0xfafafa,
-      roughness:.94,
-      metalness:0
-    });
-    const pedestalMat = new THREE.MeshStandardMaterial({
-      color:0xffffff,
-      roughness:.78,
-      metalness:0
-    });
-
-    box(.5,7,17,wallMat,-8.5,3.5,0,group);
-    box(.5,7,17,wallMat,8.5,3.5,0,group);
-    box(17,7,.5,wallMat,0,3.5,8.5,group);
-
-    // 한국관만 솟을대문을 적용하고 나머지 전시관은 기존 개방형 입구를 유지한다.
-    let gateController = null;
-    if (g.id === 'korea') {
-      gateController = createKoreanSoseulGate(group);
-    } else {
-      box(1,6,1,wallMat,-5,3,-8,group);
-      box(1,6,1,wallMat,5,3,-8,group);
-      box(11,1,1,wallMat,0,6,-8,group);
-      makeText(g.name,0,7.4,-8.4,group);
+    function getUserLocalHour() {
+      const now = new Date();
+      return now.getHours()+now.getMinutes()/60;
     }
 
-    const light = new THREE.PointLight(
-      0xffffff,22,30
-    );
-    light.position.set(0,5.8,0);
-    group.add(light);
+    function updateSkyTime() {
+      const hour = getUserLocalHour();
+      skyHour = hour;
 
-    const fillLight = new THREE.PointLight(0xffffff,12,22);
-    fillLight.position.set(0,3.5,5.5);
-    group.add(fillLight);
+      let mode,color;
 
-    const localObjects = [];
-
-    g.legends.forEach((legend,j) => {
-      const x = (j-1)*4.8;
-      const z = -1;
-
-      box(2,.65,2,pedestalMat,x,.5,z,group);
-      box(1.8,.15,1.8,pedestalMat,x,.9,z,group);
-
-      if (g.id === 'korea') {
-        const koreanExhibit = createKoreanExhibit(j,x,z,index,group);
-        localObjects.push(koreanExhibit);
-        makeText(legend[0],x,3.65,z,group);
+      if(hour>=5 && hour<7) {
+        mode='sunrise';
+        color=0xf3a887;
+      } else if(hour>=7 && hour<17) {
+        mode='day';
+        color=0x78b9ed;
+      } else if(hour>=17 && hour<19) {
+        mode='sunset';
+        color=0xe58d76;
       } else {
-        const mat = new THREE.MeshStandardMaterial({
-          color:exhibitColors[j],
-          roughness:.45,
-          metalness:.18
+        mode='night';
+        color=0x101b3b;
+      }
+
+      skyMode = mode;
+      skyMaterial.color.setHex(color);
+
+      const isNight = mode==='night';
+
+      skyObjects.clouds.forEach(cloud => {
+        cloud.visible = true;
+
+        cloud.children.forEach(puff => {
+          puff.material.opacity = isNight?.16:.85;
+          puff.material.color.setHex(
+            isNight?0x66738d:0xffffff
+          );
+        });
+      });
+
+      skyObjects.birds.forEach(bird => {
+        bird.visible = !isNight;
+      });
+
+      if(skyObjects.airplane) {
+        skyObjects.airplane.visible = !isNight;
+      }
+
+      if(skyObjects.moon) {
+        skyObjects.moon.visible = isNight;
+      }
+
+      skyObjects.stars.forEach(stars => {
+        stars.visible = isNight;
+      });
+
+      skyObjects.meteors.forEach(meteor => {
+        meteor.visible = isNight;
+        if(!isNight) {
+          meteor.material.opacity = 0;
+          meteor.userData.active = false;
+        }
+      });
+
+      // 실내 조명도 현지 시간에 따라 변화
+      if(ambientLight) {
+        ambientLight.intensity = isNight?1.0:1.5;
+      }
+
+      if(sunLight) {
+        sunLight.intensity = isNight?.6:2;
+      }
+    }
+
+    // ======================================
+    // 7. SKY ANIMATION
+    // ======================================
+
+    function animateSky(dt,elapsed) {
+      if(!skyGroup) return;
+
+      // 구름 이동
+      skyObjects.clouds.forEach(cloud => {
+        cloud.position.x += cloud.userData.speed*dt;
+
+        if(cloud.position.x>75) {
+          cloud.position.x=-75;
+        }
+      });
+
+      // 새 비행 및 날갯짓
+      skyObjects.birds.forEach((bird,i) => {
+        if(!bird.visible) return;
+
+        const data = bird.userData;
+        data.angle += data.speed*dt;
+
+        bird.position.x = Math.cos(data.angle)*data.radius;
+        bird.position.z = Math.sin(data.angle)*data.radius;
+        bird.rotation.y = -data.angle;
+
+        const flap = Math.sin(elapsed*8+i)*.35;
+        data.leftWing.rotation.z = -Math.PI/2+flap;
+        data.rightWing.rotation.z = Math.PI/2-flap;
+      });
+
+      // 비행기 이동
+      const airplane = skyObjects.airplane;
+
+      if(airplane && airplane.visible) {
+        airplane.position.x += 2.5*dt;
+
+        if(airplane.position.x>75) {
+          airplane.position.x=-75;
+        }
+      }
+
+      // 별 반짝임
+      skyObjects.stars.forEach((stars,i) => {
+        if(!stars.visible) return;
+
+        stars.material.opacity =
+          .65+Math.sin(elapsed*2+i)*.25;
+      });
+
+      // 별똥별
+      skyObjects.meteors.forEach(meteor => {
+        if(!meteor.visible) return;
+
+        const data = meteor.userData;
+
+        if(!data.active) {
+          data.delay -= dt;
+
+          if(data.delay<=0) {
+            data.active = true;
+            data.life = 1;
+
+            meteor.position.set(
+              Math.random()*40-20,
+              55+Math.random()*25,
+              Math.random()*40-20
+            );
+          }
+        } else {
+          data.life -= dt*1.5;
+
+          meteor.position.x += 22*dt;
+          meteor.position.y -= 12*dt;
+
+          meteor.material.opacity =
+            Math.max(0,data.life);
+
+          if(data.life<=0) {
+            data.active = false;
+            data.delay = 12+Math.random()*30;
+            meteor.material.opacity = 0;
+          }
+        }
+      });
+    }
+
+    // ======================================
+    // 7.5 KOREAN PAVILION (KOREA ONLY)
+    // ======================================
+
+    function createDancheongTexture() {
+      const canvas = document.createElement('canvas');
+      canvas.width = 512;
+      canvas.height = 128;
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#285748';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.fillStyle = '#a83228';
+      ctx.fillRect(0, 0, canvas.width, 18);
+      ctx.fillRect(0, 110, canvas.width, 18);
+      for (let i = 0; i < 8; i++) {
+        const x = 32 + i * 64;
+        ctx.fillStyle = '#d5ae56';
+        ctx.beginPath();
+        ctx.arc(x, 64, 22, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = '#24577b';
+        ctx.beginPath();
+        ctx.arc(x, 64, 15, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = '#b7352c';
+        ctx.beginPath();
+        ctx.arc(x, 64, 8, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = '#f2e7cf';
+        ctx.beginPath();
+        ctx.arc(x, 64, 3, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      const texture = new THREE.CanvasTexture(canvas);
+      texture.wrapS = THREE.RepeatWrapping;
+      texture.wrapT = THREE.ClampToEdgeWrapping;
+      return texture;
+    }
+
+    function createKoreanSoseulGate(group) {
+      const gate = new THREE.Group();
+      const z = -8.35;
+      const wood = new THREE.MeshStandardMaterial({ color:0x6f2b22, roughness:.76 });
+      const darkWood = new THREE.MeshStandardMaterial({ color:0x39261f, roughness:.82 });
+      const stone = new THREE.MeshStandardMaterial({ color:0x88857d, roughness:.9 });
+      const roof = new THREE.MeshStandardMaterial({ color:0x292d31, roughness:.68, metalness:.08 });
+      const dancheong = new THREE.MeshStandardMaterial({ map:createDancheongTexture(), roughness:.62 });
+      const goldTrim = new THREE.MeshStandardMaterial({ color:0xd2aa55, metalness:.55, roughness:.38 });
+      const lanternRed = new THREE.MeshStandardMaterial({ color:0xb83229, emissive:0x35100b, roughness:.5 });
+      const lanternBlue = new THREE.MeshStandardMaterial({ color:0x28577b, emissive:0x0d1b2a, roughness:.5 });
+
+      // 전통 목조 기둥과 주춧돌
+      [-4.7, 4.7].forEach(x => {
+        box(1.0,.42,1.0,stone,x,.22,z,gate);
+        cylinder(.29,.35,6.15,wood,x,3.45,z,gate);
+        box(.82,.28,.82,dancheong,x,6.62,z,gate);
+        box(1.35,.22,.72,darkWood,x,6.95,z,gate);
+      });
+
+      // 입구 양옆의 낮은 담장
+      [-7.1, 7.1].forEach(x => {
+        box(2.2,1.0,.42,stone,x,.5,z,gate);
+        box(2.2,2.0,.32,new THREE.MeshStandardMaterial({color:0xe8e0d2,roughness:.95}),x,2.0,z,gate);
+        box(2.45,.24,.52,dancheong,x,3.18,z,gate);
+        cylinder(.2,.25,3.8,wood,x,5.0,z,gate);
+      });
+
+      // 솟을대문 지붕과 처마
+      const frontRoof = box(11.8,.34,2.45,roof,0,7.18,z-.55,gate);
+      frontRoof.rotation.x = .28;
+      const backRoof = box(11.8,.34,2.45,roof,0,7.18,z+.55,gate);
+      backRoof.rotation.x = -.28;
+      const ridge = new THREE.CatmullRomCurve3([
+        new THREE.Vector3(-6.1,7.72,z),
+        new THREE.Vector3(-3.0,7.95,z),
+        new THREE.Vector3(0,8.02,z),
+        new THREE.Vector3(3.0,7.95,z),
+        new THREE.Vector3(6.1,7.72,z)
+      ]);
+      gate.add(new THREE.Mesh(new THREE.TubeGeometry(ridge,32,.16,8,false),roof));
+      const eaves = new THREE.CatmullRomCurve3([
+        new THREE.Vector3(-6.25,7.2,z-1.7),
+        new THREE.Vector3(-3.1,6.92,z-1.75),
+        new THREE.Vector3(0,6.86,z-1.78),
+        new THREE.Vector3(3.1,6.92,z-1.75),
+        new THREE.Vector3(6.25,7.2,z-1.7)
+      ]);
+      gate.add(new THREE.Mesh(new THREE.TubeGeometry(eaves,32,.12,8,false),wood));
+      box(9.7,.34,.32,dancheong,0,6.72,z-.05,gate);
+
+      // 한국 전시관 전용 현판: 짙은 목재 바탕과 금색 테두리, KOREA 표기
+      const signCanvas = document.createElement('canvas');
+      signCanvas.width = 1024;
+      signCanvas.height = 256;
+      const signCtx = signCanvas.getContext('2d');
+      signCtx.fillStyle = '#38231d';
+      signCtx.fillRect(0,0,1024,256);
+      signCtx.strokeStyle = '#d6b56f';
+      signCtx.lineWidth = 14;
+      signCtx.strokeRect(20,18,984,220);
+      signCtx.strokeStyle = '#8e342b';
+      signCtx.lineWidth = 5;
+      signCtx.strokeRect(39,37,946,182);
+      signCtx.fillStyle = '#f2dfb3';
+      signCtx.textAlign = 'center';
+      signCtx.textBaseline = 'middle';
+      signCtx.font = 'bold 112px Georgia, serif';
+      signCtx.fillText('KOREA',512,112);
+      signCtx.font = 'bold 38px sans-serif';
+      signCtx.fillStyle = '#d6b56f';
+      signCtx.fillText('한국 전시관',512,198);
+      const signTexture = new THREE.CanvasTexture(signCanvas);
+      signTexture.colorSpace = THREE.SRGBColorSpace;
+      const signMaterial = new THREE.MeshStandardMaterial({map:signTexture,roughness:.58});
+      box(4.25,1.12,.24,darkWood,0,7.55,z-2.05,gate);
+      box(4.0,.94,.08,signMaterial,0,7.55,z-2.16,gate);
+      box(4.12,.07,.12,goldTrim,0,8.12,z-2.22,gate);
+      box(4.12,.07,.12,goldTrim,0,6.98,z-2.22,gate);
+
+      // 좌우 청사초롱
+      [-5.45,5.45].forEach(x => {
+        box(.07,.45,.07,darkWood,x,4.45,z-1.0,gate);
+        cylinder(.2,.2,.28,lanternBlue,x,4.12,z-1.0,gate);
+        cylinder(.2,.2,.28,lanternRed,x,3.83,z-1.0,gate);
+        cylinder(.045,.09,.18,goldTrim,x,3.6,z-1.0,gate);
+      });
+
+      // 좌우로 미끄러지는 자동문 레일과 통일된 전통 목재 재질.
+      const railMaterial = new THREE.MeshStandardMaterial({
+        color:0x39261f, metalness:.35, roughness:.55
+      });
+      const railGold = new THREE.MeshStandardMaterial({
+        color:0xd2aa55, metalness:.5, roughness:.4
+      });
+      box(18.4,.13,.16,railMaterial,0,5.35,z-.25,gate);
+      box(18.4,.13,.16,railMaterial,0,5.65,z-.25,gate);
+      [-4.2,4.2].forEach(x => {
+        box(.22,.18,.22,railGold,x,5.5,z-.25,gate);
+      });
+
+      const doorWood = new THREE.MeshStandardMaterial({color:0x6f2b22,roughness:.76});
+      const doorDark = new THREE.MeshStandardMaterial({color:0x39261f,roughness:.82});
+      const doorRed = new THREE.MeshStandardMaterial({color:0x7b3028,roughness:.72});
+      const doorGold = new THREE.MeshStandardMaterial({color:0xd2aa55,metalness:.45,roughness:.42});
+      const pivots = [];
+      const leaves = [];
+      const hingeX = [-4.42,4.42];
+      const directions = [1,-1];
+
+      for(let side=0; side<2; side++) {
+        const pivot = new THREE.Group();
+        pivot.position.set(hingeX[side],0,z-.08);
+        gate.add(pivot);
+        pivots.push(pivot);
+
+        const dir = directions[side];
+        const width = 4.38;
+        const centerX = dir*width/2;
+
+        // 문짝 본체는 raycast 대상으로 등록한다.
+        const panel = box(width,4.95,.24,doorWood,centerX,2.52,0,pivot);
+        panel.userData.isKoreanGateDoor = true;
+        doorMeshes.push(panel);
+        leaves.push(panel);
+
+        // 안쪽 붉은 판과 테두리
+        box(width-.34,4.58,.08,doorRed,centerX,2.52,dir*.145,pivot);
+        box(.16,4.82,.12,doorDark,dir*.12,2.52,dir*.22,pivot);
+        box(.16,4.82,.12,doorDark,dir*(width-.12),2.52,dir*.22,pivot);
+        box(width-.18,.16,.12,doorDark,centerX,.16,dir*.22,pivot);
+        box(width-.18,.16,.12,doorDark,centerX,4.88,dir*.22,pivot);
+
+        // 전통 창살을 연상시키는 격자 장식
+        for(let k=1;k<=5;k++) {
+          const lx = dir*(k*width/6);
+          box(.055,3.9,.055,doorGold,lx,2.55,dir*.235,pivot);
+        }
+        [1.35,2.55,3.72].forEach(y => {
+          box(width-.42,.055,.055,doorGold,centerX,y,dir*.235,pivot);
         });
 
-        let sculpture;
-        if(j===0) {
-          sculpture = new THREE.Mesh(
-            new THREE.IcosahedronGeometry(.95,1),mat
-          );
-        } else if(j===1) {
-          sculpture = new THREE.Mesh(
-            new THREE.TorusKnotGeometry(.55,.2,60,10),mat
-          );
+        // 문 중앙의 원형 손잡이
+        const handle = new THREE.Mesh(new THREE.TorusGeometry(.16,.045,8,20),doorGold);
+        handle.position.set(-dir*.22,2.45,dir*.3);
+        pivot.add(handle);
+      }
+
+      group.add(gate);
+      return {
+        pivots,
+        leaves,
+        openProgress:0,
+        targetOpen:false,
+        get isOpen() { return this.openProgress >= .92; },
+        update(dt) {
+          const target = this.targetOpen ? 1 : 0;
+          this.openProgress = THREE.MathUtils.damp(this.openProgress,target,5.5,dt);
+          const slideDistance = 4.5;
+          const offset = this.openProgress * slideDistance;
+          this.pivots[0].position.x = -4.42 - offset;
+          this.pivots[1].position.x = 4.42 + offset;
+        },
+        toggle() {
+          this.targetOpen = !this.targetOpen;
+        }
+      };
+    }
+
+    function registerKoreanExhibit(root, galleryIndex, legendIndex) {
+      root.traverse(object => {
+        if (object.isMesh) {
+          object.userData.gallery = galleryIndex;
+          object.userData.legend = legendIndex;
+          exhibitMeshes.push(object);
+        }
+      });
+    }
+
+    function createKoreanExhibit(legendIndex, x, z, galleryIndex, parent) {
+      const root = new THREE.Group();
+      root.position.set(x, 1.0, z);
+
+      if (legendIndex === 0) {
+        // 장산범: 흰 호랑이의 몸체와 길게 흐르는 털, 안개 고리.
+        const white = new THREE.MeshStandardMaterial({color:0xf0f3f5,roughness:.58});
+        const silver = new THREE.MeshStandardMaterial({color:0xcbd7df,roughness:.72});
+        const eyes = new THREE.MeshStandardMaterial({color:0x9cf2ff,emissive:0x35aabb,emissiveIntensity:1.2});
+        const mist = new THREE.MeshStandardMaterial({color:0xc4d9e8,transparent:true,opacity:.25,depthWrite:false});
+        const body = new THREE.Mesh(new THREE.SphereGeometry(.62,20,16),white);
+        body.scale.set(1.25,.72,1.65);
+        body.position.set(0,.72,.08);
+        root.add(body);
+        const head = new THREE.Mesh(new THREE.SphereGeometry(.38,20,16),white);
+        head.position.set(0,1.02,-.68);
+        root.add(head);
+        const muzzle = new THREE.Mesh(new THREE.SphereGeometry(.2,16,12),silver);
+        muzzle.scale.set(1,.65,.75);
+        muzzle.position.set(0,.88,-.98);
+        root.add(muzzle);
+        [-.15,.15].forEach(ex => {
+          const eye = new THREE.Mesh(new THREE.SphereGeometry(.055,12,10),eyes);
+          eye.position.set(ex,1.06,-1.015);
+          root.add(eye);
+        });
+        [-.25,.25].forEach(ex => {
+          const ear = new THREE.Mesh(new THREE.ConeGeometry(.12,.28,10),silver);
+          ear.position.set(ex,1.34,-.63);
+          root.add(ear);
+        });
+        [[-.38,-.42],[.38,-.42],[-.38,.48],[.38,.48]].forEach(([lx,lz]) => {
+          const leg = new THREE.Mesh(new THREE.CylinderGeometry(.11,.14,.58,12),white);
+          leg.position.set(lx,.34,lz);
+          root.add(leg);
+        });
+        const tailCurve = new THREE.CatmullRomCurve3([
+          new THREE.Vector3(0,.7,.62),new THREE.Vector3(.28,.9,1.0),
+          new THREE.Vector3(.1,1.3,1.18),new THREE.Vector3(-.12,1.45,1.02)
+        ]);
+        root.add(new THREE.Mesh(new THREE.TubeGeometry(tailCurve,24,.085,8,false),silver));
+        for(let i=0;i<7;i++) {
+          const a=i/7*Math.PI*2;
+          const curve=new THREE.CatmullRomCurve3([
+            new THREE.Vector3(Math.cos(a)*.25,.95,-.25),
+            new THREE.Vector3(Math.cos(a)*.55,.78,.15),
+            new THREE.Vector3(Math.cos(a)*.48,.35,.68)
+          ]);
+          root.add(new THREE.Mesh(new THREE.TubeGeometry(curve,16,.045,6,false),silver));
+        }
+        const mistRing = new THREE.Mesh(new THREE.TorusGeometry(.82,.1,10,36),mist);
+        mistRing.rotation.x=Math.PI/2;
+        mistRing.position.y=.22;
+        root.add(mistRing);
+      } else if (legendIndex === 1) {
+        // 아랑각: 창살 배경과 한복을 입은 여인의 형상.
+        const lattice = new THREE.MeshStandardMaterial({color:0x65472f,roughness:.82});
+        const paper = new THREE.MeshStandardMaterial({color:0xf0e7d5,transparent:true,opacity:.48,roughness:.95});
+        const skirtMat = new THREE.MeshStandardMaterial({color:0x385c7b,roughness:.68});
+        const topMat = new THREE.MeshStandardMaterial({color:0xe9e1d4,roughness:.7});
+        const red = new THREE.MeshStandardMaterial({color:0x9d302b,roughness:.6});
+        const hair = new THREE.MeshStandardMaterial({color:0x1d1a1b,roughness:.75});
+        box(1.7,2.35,.06,paper,0,1.2,.52,root);
+        for(let i=-3;i<=3;i++) box(.045,2.35,.09,lattice,i*.25,1.2,.48,root);
+        for(let i=0;i<=6;i++) box(1.7,.045,.09,lattice,0,.12+i*.36,.48,root);
+        const skirt = new THREE.Mesh(new THREE.CylinderGeometry(.22,.72,1.25,24),skirtMat);
+        skirt.position.set(0,.68,0);
+        root.add(skirt);
+        const torso = new THREE.Mesh(new THREE.CylinderGeometry(.18,.25,.48,18),topMat);
+        torso.position.set(0,1.48,0);
+        root.add(torso);
+        const head = new THREE.Mesh(new THREE.SphereGeometry(.22,18,14),new THREE.MeshStandardMaterial({color:0xe2c6ad,roughness:.8}));
+        head.position.set(0,1.9,0);
+        root.add(head);
+        const hairCap = new THREE.Mesh(new THREE.SphereGeometry(.24,18,12),hair);
+        hairCap.scale.set(1,.55,1);
+        hairCap.position.set(0,2.02,-.04);
+        root.add(hairCap);
+        const bun = new THREE.Mesh(new THREE.SphereGeometry(.13,14,12),hair);
+        bun.position.set(0,2.08,.18);
+        root.add(bun);
+        [-.27,.27].forEach((sx,i) => {
+          const sleeve = new THREE.Mesh(new THREE.CylinderGeometry(.08,.15,.58,12),topMat);
+          sleeve.position.set(sx,1.48,0);
+          sleeve.rotation.z=i===0?.48:-.48;
+          root.add(sleeve);
+        });
+        const ribbon = new THREE.Mesh(new THREE.BoxGeometry(.08,.48,.055),red);
+        ribbon.position.set(.07,1.34,-.22);
+        ribbon.rotation.z=-.18;
+        root.add(ribbon);
+      } else {
+        // 선녀와 나무꾼: 선녀의 형상과 하늘로 휘어 오르는 날개옷.
+        const robe = new THREE.MeshStandardMaterial({color:0xf0e8dc,roughness:.58,metalness:.05});
+        const silk = new THREE.MeshStandardMaterial({color:0xd8e9f2,transparent:true,opacity:.8,roughness:.45});
+        const goldSilk = new THREE.MeshStandardMaterial({color:0xd6b66f,metalness:.35,roughness:.42});
+        const skirt = new THREE.Mesh(new THREE.ConeGeometry(.62,1.25,24),robe);
+        skirt.position.y=.68;
+        root.add(skirt);
+        const torso = new THREE.Mesh(new THREE.CylinderGeometry(.18,.25,.48,18),robe);
+        torso.position.y=1.48;
+        root.add(torso);
+        const head = new THREE.Mesh(new THREE.SphereGeometry(.22,18,14),new THREE.MeshStandardMaterial({color:0xe6cbb1,roughness:.78}));
+        head.position.y=1.88;
+        root.add(head);
+        const hair = new THREE.Mesh(new THREE.SphereGeometry(.24,18,12),new THREE.MeshStandardMaterial({color:0x24212a,roughness:.72}));
+        hair.scale.set(1,.6,1);
+        hair.position.set(0,2.0,-.02);
+        root.add(hair);
+        [-1,1].forEach(dir => {
+          const wingCurve = new THREE.CatmullRomCurve3([
+            new THREE.Vector3(dir*.12,.55,0),
+            new THREE.Vector3(dir*.72,.95,.08),
+            new THREE.Vector3(dir*.95,1.62,-.08),
+            new THREE.Vector3(dir*.42,2.2,-.18)
+          ]);
+          root.add(new THREE.Mesh(new THREE.TubeGeometry(wingCurve,28,.11,10,false),silk));
+          const ribbonCurve = new THREE.CatmullRomCurve3([
+            new THREE.Vector3(dir*.16,.62,-.05),
+            new THREE.Vector3(dir*.62,1.15,-.2),
+            new THREE.Vector3(dir*.78,1.82,.12),
+            new THREE.Vector3(dir*.3,2.28,0)
+          ]);
+          root.add(new THREE.Mesh(new THREE.TubeGeometry(ribbonCurve,28,.045,8,false),goldSilk));
+        });
+        const orb = new THREE.Mesh(new THREE.SphereGeometry(.15,16,12),new THREE.MeshStandardMaterial({color:0xfff2cf,emissive:0xd9b66a,emissiveIntensity:1.1}));
+        orb.position.set(0,2.22,0);
+        root.add(orb);
+      }
+
+      parent.add(root);
+      registerKoreanExhibit(root, galleryIndex, legendIndex);
+      return root;
+    }
+
+    // ======================================
+    // 8. CULTURE GALLERIES
+    // ======================================
+
+    function createGalleries() {
+      const exhibitColors = [
+        0x98794e,0x9e8062,0x667c87
+      ];
+
+      galleries.forEach((g,index) => {
+        const angle = index*Math.PI*2/galleries.length;
+        const radius = 29;
+
+        const group = new THREE.Group();
+        group.position.set(
+          Math.sin(angle)*radius,
+          0,
+          Math.cos(angle)*radius
+        );
+        group.rotation.y = angle;
+        scene.add(group);
+
+        // 전시관 바닥 재질을 먼저 생성한 뒤 바닥 메시에 적용한다.
+        const galleryFloorMat = new THREE.MeshStandardMaterial({
+          color:0xf4f4f1,
+          roughness:.72,
+          metalness:0
+        });
+
+        box(
+          17,.35,17,
+          galleryFloorMat,
+          0,.05,0,group
+        );
+
+        // 모든 전시관은 동일한 불투명 천장으로 덮는다.
+        const galleryCeilingMat = new THREE.MeshStandardMaterial({
+          color:0xffffff,
+          roughness:.92,
+          metalness:0
+        });
+        box(30,.5,30,galleryCeilingMat,0,7.0,0,group);
+
+        // WHITE CUBE: 장식 몰딩 없이 매끈한 무광 백색 벽과 단순한 전시 받침대.
+        const wallMat = new THREE.MeshStandardMaterial({
+          color:0xfafafa,
+          roughness:.94,
+          metalness:0
+        });
+        const pedestalMat = new THREE.MeshStandardMaterial({
+          color:0xffffff,
+          roughness:.78,
+          metalness:0
+        });
+
+        box(.5,7,17,wallMat,-8.5,3.5,0,group);
+        box(.5,7,17,wallMat,8.5,3.5,0,group);
+        box(17,7,.5,wallMat,0,3.5,8.5,group);
+
+        // 한국관만 솟을대문을 적용하고 나머지 전시관은 기존 개방형 입구를 유지한다.
+        let gateController = null;
+        if (g.id === 'korea') {
+          gateController = createKoreanSoseulGate(group);
         } else {
-          sculpture = new THREE.Mesh(
-            new THREE.OctahedronGeometry(.95,1),mat
-          );
+          box(1,6,1,wallMat,-5,3,-8,group);
+          box(1,6,1,wallMat,5,3,-8,group);
+          box(11,1,1,wallMat,0,6,-8,group);
+          makeText(g.name,0,7.4,-8.4,group);
         }
 
-        sculpture.position.set(x,2,z);
-        sculpture.userData = { gallery:index,legend:j };
-        group.add(sculpture);
-        exhibitMeshes.push(sculpture);
-        localObjects.push(sculpture);
-        makeText(legend[0],x,3.4,z,group);
-      }
-    });
+        const light = new THREE.PointLight(
+          0xffffff,22,30
+        );
+        light.position.set(0,5.8,0);
+        group.add(light);
 
-    galleryObjects.push({
-      group,light,objects:localObjects,gateController
-    });
-  });
-}
+        const fillLight = new THREE.PointLight(0xffffff,12,22);
+        fillLight.position.set(0,3.5,5.5);
+        group.add(fillLight);
 
-// ======================================
-// GALLERY ENTRY / EXIT TRANSITIONS
-// ======================================
+        const localObjects = [];
 
-function checkGalleryEntrance() {
-  if(!playing) return;
+        g.legends.forEach((legend,j) => {
+          const x = (j-1)*4.8;
+          const z = -1;
 
-  if(insideGalleryIndex === null) {
-    for(let i=0;i<galleryObjects.length;i++) {
-      const entry = galleryObjects[i];
-      const group = entry.group;
-      const local = group.worldToLocal(camera.position.clone());
+          box(2,.65,2,pedestalMat,x,.5,z,group);
+          box(1.8,.15,1.8,pedestalMat,x,.9,z,group);
 
-      // 한국관은 양쪽 문이 충분히 열린 뒤에만 통과할 수 있다.
-      if(i===0 && entry.gateController && !entry.gateController.isOpen) {
-        if(Math.abs(local.x)<4.35 && local.z>-8.55) {
-          local.z=-8.56;
-          camera.position.copy(group.localToWorld(local));
-          updateCamera();
+          if (g.id === 'korea') {
+            const koreanExhibit = createKoreanExhibit(j,x,z,index,group);
+            localObjects.push(koreanExhibit);
+            makeText(legend[0],x,3.65,z,group);
+          } else {
+            const mat = new THREE.MeshStandardMaterial({
+              color:exhibitColors[j],
+              roughness:.45,
+              metalness:.18
+            });
+
+            let sculpture;
+            if(j===0) {
+              sculpture = new THREE.Mesh(
+                new THREE.IcosahedronGeometry(.95,1),mat
+              );
+            } else if(j===1) {
+              sculpture = new THREE.Mesh(
+                new THREE.TorusKnotGeometry(.55,.2,60,10),mat
+              );
+            } else {
+              sculpture = new THREE.Mesh(
+                new THREE.OctahedronGeometry(.95,1),mat
+              );
+            }
+
+            sculpture.position.set(x,2,z);
+            sculpture.userData = { gallery:index,legend:j };
+            group.add(sculpture);
+            exhibitMeshes.push(sculpture);
+            localObjects.push(sculpture);
+            makeText(legend[0],x,3.4,z,group);
+          }
+        });
+
+        galleryObjects.push({
+          group,light,objects:localObjects,gateController
+        });
+      });
+    }
+
+    // ======================================
+    // GALLERY ENTRY / EXIT TRANSITIONS
+    // ======================================
+
+    function checkGalleryEntrance() {
+      if(!playing) return;
+
+      if(insideGalleryIndex === null) {
+        for(let i=0;i<galleryObjects.length;i++) {
+          const entry = galleryObjects[i];
+          const group = entry.group;
+          const local = group.worldToLocal(camera.position.clone());
+
+          // 한국관은 양쪽 문이 충분히 열린 뒤에만 통과할 수 있다.
+          if(i===0 && entry.gateController && !entry.gateController.isOpen) {
+            if(Math.abs(local.x)<4.35 && local.z>-8.55) {
+              local.z=-8.56;
+              camera.position.copy(group.localToWorld(local));
+              updateCamera();
+            }
+            continue;
+          }
+
+          if(
+            Math.abs(local.x)<4.2 &&
+            local.z>-8.15 &&
+            local.z<-7.15
+          ) {
+            insideGalleryIndex = i;
+            activeGallery = i;
+            updateGalleryLocationDisplay();
+            updateEnvironment();
+            return;
+          }
         }
-        continue;
-      }
+      } else {
+        const group = galleryObjects[insideGalleryIndex].group;
+        const local = group.worldToLocal(camera.position.clone());
 
-      if(
-        Math.abs(local.x)<4.2 &&
-        local.z>-8.15 &&
-        local.z<-7.15
-      ) {
-        insideGalleryIndex = i;
-        activeGallery = i;
-        updateGalleryLocationDisplay();
-        updateEnvironment();
-        return;
+        if(local.z<-8.2 && Math.abs(local.x)<4.4) {
+          insideGalleryIndex = null;
+          activeGallery = null;
+          updateGalleryLocationDisplay();
+          updateEnvironment();
+        }
       }
     }
-  } else {
-    const group = galleryObjects[insideGalleryIndex].group;
-    const local = group.worldToLocal(camera.position.clone());
 
-    if(local.z<-8.2 && Math.abs(local.x)<4.4) {
-      insideGalleryIndex = null;
-      activeGallery = null;
-      updateGalleryLocationDisplay();
-      updateEnvironment();
+    // ======================================
+    // 9. CAMERA AND MOVEMENT
+    // ======================================
+
+    function updateCamera() {
+      camera.rotation.order='YXZ';
+      camera.rotation.y=yaw;
+      camera.rotation.x=pitch;
     }
-  }
-}
 
-// ======================================
-// 9. CAMERA AND MOVEMENT
-// ======================================
-
-function updateCamera() {
-  camera.rotation.order='YXZ';
-  camera.rotation.y=yaw;
-  camera.rotation.x=pitch;
-}
-
-function movePlayer(dt) {
-  if(!playing) return;
-
-  if(
-    document.getElementById('panel').classList.contains('open') ||
-    document.getElementById('mapPanel').style.display==='block'
-  ) return;
-
-  let forwardInput=movement.y;
-  let sideInput=movement.x;
-
-  if(!isMobile) {
-    forwardInput=0;
-    sideInput=0;
-
-    if(keys.KeyW||keys.ArrowUp) forwardInput+=1;
-    if(keys.KeyS||keys.ArrowDown) forwardInput-=1;
-    if(keys.KeyA||keys.ArrowLeft) sideInput-=1;
-    if(keys.KeyD||keys.ArrowRight) sideInput+=1;
-  }
-
-  const forward = new THREE.Vector3(
-    -Math.sin(yaw),0,-Math.cos(yaw)
-  );
-
-  const right = new THREE.Vector3(
-    Math.cos(yaw),0,-Math.sin(yaw)
-  );
-
-  const input = new THREE.Vector2(
-    sideInput,forwardInput
-  );
-
-  if(input.lengthSq()>1) input.normalize();
-
-  const speed = (
-    !isMobile&&(keys.ShiftLeft||keys.ShiftRight)
-  )?9:5.5;
-
-  camera.position.addScaledVector(
-    forward,input.y*speed*dt
-  );
-
-  camera.position.addScaledVector(
-    right,input.x*speed*dt
-  );
-
-  camera.position.y=1.7;
-
-  const distance = Math.hypot(
-    camera.position.x,camera.position.z
-  );
-
-  if(distance>53) {
-    camera.position.x*=53/distance;
-    camera.position.z*=53/distance;
-  }
-
-  updateCamera();
-}
-
-// ======================================
-// 10. KEYBOARD
-// ======================================
-
-document.addEventListener('keydown',e => {
-  keys[e.code]=true;
-
-  if(
-    ['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Space']
-      .includes(e.code)
-  ) e.preventDefault();
-
-  if(e.code==='KeyE'&&playing) {
-    interactCenter();
-  }
-});
-
-document.addEventListener('keyup',e => {
-  keys[e.code]=false;
-});
-
-window.addEventListener('blur',() => {
-  for(const key in keys) keys[key]=false;
-  resetJoystick();
-});
-
-// ======================================
-// 11. MOBILE JOYSTICK
-// ======================================
-
-function updateJoystick(e) {
-  const rect=joystick.getBoundingClientRect();
-  const cx=rect.left+rect.width/2;
-  const cy=rect.top+rect.height/2;
-
-  let dx=e.clientX-cx;
-  let dy=e.clientY-cy;
-
-  const max=36;
-  const length=Math.hypot(dx,dy);
-
-  if(length>max) {
-    dx=dx/length*max;
-    dy=dy/length*max;
-  }
-
-  movement.set(dx/max,-dy/max);
-  stick.style.transform=`translate(${dx}px,${dy}px)`;
-}
-
-function resetJoystick() {
-  joystickPointer=null;
-  movement.set(0,0);
-  stick.style.transform='translate(0,0)';
-}
-
-joystick.addEventListener('pointerdown',e => {
-  if(!playing||!isMobile) return;
-  joystickPointer=e.pointerId;
-  joystick.setPointerCapture(e.pointerId);
-  updateJoystick(e);
-});
-
-joystick.addEventListener('pointermove',e => {
-  if(e.pointerId!==joystickPointer) return;
-  updateJoystick(e);
-});
-
-joystick.addEventListener('pointerup',resetJoystick);
-joystick.addEventListener('pointercancel',resetJoystick);
-joystick.addEventListener('lostpointercapture',resetJoystick);
-
-// ======================================
-// 12. CAMERA CONTROLS
-// ======================================
-
-function setupCameraControls() {
-  renderer.domElement.addEventListener('pointerdown',e => {
-    if(!playing) return;
-
-    if(e.pointerType==='touch') {
-      lookPointer=e.pointerId;
-      lastLookX=e.clientX;
-      lastLookY=e.clientY;
-      touchStartX=e.clientX;
-      touchStartY=e.clientY;
-      touchStartTime=Date.now();
-      lookMoved=false;
-      renderer.domElement.setPointerCapture(e.pointerId);
-    }
-  });
-
-  renderer.domElement.addEventListener('pointermove',e => {
-    if(!playing) return;
-
-    if(e.pointerType==='touch'&&e.pointerId===lookPointer) {
-      const dx=e.clientX-lastLookX;
-      const dy=e.clientY-lastLookY;
+    function movePlayer(dt) {
+      if(!playing) return;
 
       if(
-        Math.abs(e.clientX-touchStartX)>8 ||
-        Math.abs(e.clientY-touchStartY)>8
-      ) lookMoved=true;
+        document.getElementById('panel').classList.contains('open') ||
+        document.getElementById('mapPanel').style.display==='block'
+      ) return;
 
-      yaw-=dx*.004;
-      pitch-=dy*.004;
-      pitch=Math.max(-1.35,Math.min(1.35,pitch));
+      let forwardInput=movement.y;
+      let sideInput=movement.x;
 
-      lastLookX=e.clientX;
-      lastLookY=e.clientY;
+      if(!isMobile) {
+        forwardInput=0;
+        sideInput=0;
+
+        if(keys.KeyW||keys.ArrowUp) forwardInput+=1;
+        if(keys.KeyS||keys.ArrowDown) forwardInput-=1;
+        if(keys.KeyA||keys.ArrowLeft) sideInput-=1;
+        if(keys.KeyD||keys.ArrowRight) sideInput+=1;
+      }
+
+      const forward = new THREE.Vector3(
+        -Math.sin(yaw),0,-Math.cos(yaw)
+      );
+
+      const right = new THREE.Vector3(
+        Math.cos(yaw),0,-Math.sin(yaw)
+      );
+
+      const input = new THREE.Vector2(
+        sideInput,forwardInput
+      );
+
+      if(input.lengthSq()>1) input.normalize();
+
+      const speed = (
+        !isMobile&&(keys.ShiftLeft||keys.ShiftRight)
+      )?9:5.5;
+
+      camera.position.addScaledVector(
+        forward,input.y*speed*dt
+      );
+
+      camera.position.addScaledVector(
+        right,input.x*speed*dt
+      );
+
+      camera.position.y=1.7;
+
+      const distance = Math.hypot(
+        camera.position.x,camera.position.z
+      );
+
+      if(distance>53) {
+        camera.position.x*=53/distance;
+        camera.position.z*=53/distance;
+      }
+
       updateCamera();
     }
-  });
 
-  renderer.domElement.addEventListener('pointerup',e => {
-    if(e.pointerId!==lookPointer) return;
+    // ======================================
+    // 10. KEYBOARD
+    // ======================================
 
-    const dx=e.clientX-touchStartX;
-    const dy=e.clientY-touchStartY;
-    const duration=Date.now()-touchStartTime;
+    document.addEventListener('keydown',e => {
+      keys[e.code]=true;
 
-    if(
-      !lookMoved &&
-      Math.abs(dx)<12 &&
-      Math.abs(dy)<12 &&
-      duration<450
-    ) touchInteract(e.clientX,e.clientY);
+      if(
+        ['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Space']
+          .includes(e.code)
+      ) e.preventDefault();
 
-    lookPointer=null;
-  });
+      if(e.code==='KeyE'&&playing) {
+        interactCenter();
+      }
+    });
 
-  renderer.domElement.addEventListener('pointercancel',() => {
-    lookPointer=null;
-  });
+    document.addEventListener('keyup',e => {
+      keys[e.code]=false;
+    });
 
-  document.addEventListener('mousemove',e => {
-    if(!playing||isMobile) return;
-    if(document.pointerLockElement!==renderer.domElement) return;
+    window.addEventListener('blur',() => {
+      for(const key in keys) keys[key]=false;
+      resetJoystick();
+    });
 
-    yaw-=e.movementX*.002;
-    pitch-=e.movementY*.002;
-    pitch=Math.max(-1.35,Math.min(1.35,pitch));
-    updateCamera();
-  });
+    // ======================================
+    // 11. MOBILE JOYSTICK
+    // ======================================
 
-  renderer.domElement.addEventListener('click',() => {
-    if(!playing||isMobile) return;
+    function updateJoystick(e) {
+      const rect=joystick.getBoundingClientRect();
+      const cx=rect.left+rect.width/2;
+      const cy=rect.top+rect.height/2;
 
-    if(document.pointerLockElement!==renderer.domElement) {
-      renderer.domElement.requestPointerLock?.();
-    } else {
-      interactCenter();
+      let dx=e.clientX-cx;
+      let dy=e.clientY-cy;
+
+      const max=36;
+      const length=Math.hypot(dx,dy);
+
+      if(length>max) {
+        dx=dx/length*max;
+        dy=dy/length*max;
+      }
+
+      movement.set(dx/max,-dy/max);
+      stick.style.transform=`translate(${dx}px,${dy}px)`;
     }
-  });
-}
 
-// ======================================
-// 13. EXHIBIT INTERACTION
-// ======================================
-
-function showExhibit(galleryIndex,legendIndex) {
-  activeExhibit={galleryIndex,legendIndex};
-  showExhibitContent(galleryIndex,legendIndex);
-
-  document.getElementById('panel').classList.add('open');
-  document.getElementById('prompt').style.display='none';
-
-  if(!isMobile) document.exitPointerLock?.();
-}
-
-function showExhibitContent(galleryIndex,legendIndex) {
-  const g=galleries[galleryIndex];
-  const legend=g.legends[legendIndex];
-
-  document.getElementById('panelCountry').textContent =
-    g.flag+' '+g.native+' · '+g.name;
-
-  document.getElementById('panelTitle').textContent=legend[0];
-  document.getElementById('panelDescription').textContent=legend[2];
-
-  const meta=document.getElementById('panelMeta');
-  meta.replaceChildren();
-
-  const region=document.createElement('div');
-  region.textContent=ui[language].region+' : '+g.native;
-
-  const story=document.createElement('div');
-  story.textContent=ui[language].story+' : '+legend[1];
-
-  const archive=document.createElement('div');
-  archive.style.marginTop='15px';
-  archive.textContent='LEGENDARIUM · WORLD FOLKLORE ARCHIVE';
-
-  meta.append(region,story,archive);
-}
-
-function interactDoorRay() {
-  if(!doorMeshes.length) return false;
-  const hits = raycaster.intersectObjects(doorMeshes,false);
-  if(!hits.length || hits[0].distance>15) return false;
-
-  const entry = galleryObjects[0];
-  if(entry && entry.gateController) {
-    entry.gateController.toggle();
-    const prompt = document.getElementById('prompt');
-    prompt.textContent = entry.gateController.targetOpen
-      ? '한국 전시관 문이 열립니다.'
-      : '한국 전시관 문을 닫습니다.';
-    prompt.style.display = 'block';
-    return true;
-  }
-  return false;
-}
-
-function touchInteract(x,y) {
-  const rect=renderer.domElement.getBoundingClientRect();
-  const pointer=new THREE.Vector2(
-    ((x-rect.left)/rect.width)*2-1,
-    -((y-rect.top)/rect.height)*2+1
-  );
-
-  raycaster.setFromCamera(pointer,camera);
-  if(interactDoorRay()) return;
-
-  const hits=raycaster.intersectObjects(exhibitMeshes,false);
-  if(hits.length&&hits[0].distance<12) {
-    const data=hits[0].object.userData;
-    showExhibit(data.gallery,data.legend);
-  }
-}
-
-function interactCenter() {
-  raycaster.setFromCamera(center,camera);
-  if(interactDoorRay()) return;
-
-  const hits=raycaster.intersectObjects(exhibitMeshes,false);
-  if(hits.length&&hits[0].distance<12) {
-    const data=hits[0].object.userData;
-    showExhibit(data.gallery,data.legend);
-  }
-}
-
-document.getElementById('closePanel').addEventListener('click',() => {
-  document.getElementById('panel').classList.remove('open');
-});
-
-// ======================================
-// 14. LANGUAGE
-// ======================================
-
-function updateUI() {
-  const t=ui[language];
-
-  document.getElementById('mapButton').textContent=t.map;
-  document.getElementById('bottom').textContent=t.move;
-  document.getElementById('prompt').textContent=t.prompt;
-
-  document.getElementById('panel').classList.toggle(
-    'rtl',language==='ar'
-  );
-
-  // 각국 전시관의 위치와 시간은 실제 내부에 들어갔을 때만 표시한다.
-  updateGalleryLocationDisplay();
-
-  if(activeExhibit) {
-    showExhibitContent(
-      activeExhibit.galleryIndex,
-      activeExhibit.legendIndex
-    );
-  }
-}
-
-document.getElementById('language').addEventListener('change',e => {
-  language=e.target.value;
-  updateUI();
-  updateEnvironment();
-});
-
-// ======================================
-// 15. WORLD MAP
-// ======================================
-
-const mapPanel=document.getElementById('mapPanel');
-const mapList=document.getElementById('mapList');
-
-galleries.forEach((g,i) => {
-  const button=document.createElement('button');
-  button.className='mapItem';
-  button.textContent=g.flag+' '+g.native+' · '+g.legends.length+'개의 전설';
-
-  button.addEventListener('click',() => {
-    const angle=i*Math.PI*2/galleries.length;
-
-    camera.position.set(
-      Math.sin(angle)*15,
-      1.7,
-      Math.cos(angle)*15
-    );
-
-    yaw=angle;
-    pitch=0;
-    updateCamera();
-    updateEnvironment();
-
-    mapPanel.style.display='none';
-
-    if(!isMobile&&playing) {
-      renderer.domElement.requestPointerLock?.();
+    function resetJoystick() {
+      joystickPointer=null;
+      movement.set(0,0);
+      stick.style.transform='translate(0,0)';
     }
-  });
 
-  mapList.appendChild(button);
-});
+    joystick.addEventListener('pointerdown',e => {
+      if(!playing||!isMobile) return;
+      joystickPointer=e.pointerId;
+      joystick.setPointerCapture(e.pointerId);
+      updateJoystick(e);
+    });
 
-document.getElementById('mapButton').addEventListener('click',() => {
-  mapPanel.style.display='block';
-  if(!isMobile) document.exitPointerLock?.();
-});
+    joystick.addEventListener('pointermove',e => {
+      if(e.pointerId!==joystickPointer) return;
+      updateJoystick(e);
+    });
 
-document.getElementById('closeMap').addEventListener('click',() => {
-  mapPanel.style.display='none';
-});
+    joystick.addEventListener('pointerup',resetJoystick);
+    joystick.addEventListener('pointercancel',resetJoystick);
+    joystick.addEventListener('lostpointercapture',resetJoystick);
 
-// ======================================
-// 16. LOCAL TIME
-// ======================================
+    // ======================================
+    // 12. CAMERA CONTROLS
+    // ======================================
 
-function getHour(timezone) {
-  const parts=new Intl.DateTimeFormat('en-US',{
-    timeZone:timezone,
-    hour:'numeric',
-    hour12:false
-  }).formatToParts(new Date());
+    function setupCameraControls() {
+      renderer.domElement.addEventListener('pointerdown',e => {
+        if(!playing) return;
 
-  return Number(parts.find(p=>p.type==='hour').value);
-}
+        if(e.pointerType==='touch') {
+          lookPointer=e.pointerId;
+          lastLookX=e.clientX;
+          lastLookY=e.clientY;
+          touchStartX=e.clientX;
+          touchStartY=e.clientY;
+          touchStartTime=Date.now();
+          lookMoved=false;
+          renderer.domElement.setPointerCapture(e.pointerId);
+        }
+      });
 
-function updateGalleryLocationDisplay() {
-  const container = document.getElementById('galleryLocation');
+      renderer.domElement.addEventListener('pointermove',e => {
+        if(!playing) return;
 
-  if(insideGalleryIndex === null) {
-    container.classList.remove('visible');
-    return;
-  }
+        if(e.pointerType==='touch'&&e.pointerId===lookPointer) {
+          const dx=e.clientX-lastLookX;
+          const dy=e.clientY-lastLookY;
 
-  const g = galleries[insideGalleryIndex];
-  const hour = getHour(g.timezone);
-  const day = hour >= 6 && hour < 18;
-  const locale = {
-    ko:'ko-KR',ja:'ja-JP',zh:'zh-CN',
-    ar:'ar',es:'es-MX',el:'el-GR',en:'en-US'
-  }[language] || 'ko-KR';
+          if(
+            Math.abs(e.clientX-touchStartX)>8 ||
+            Math.abs(e.clientY-touchStartY)>8
+          ) lookMoved=true;
 
-  const time = new Intl.DateTimeFormat(locale,{
-    timeZone:g.timezone,
-    hour:'2-digit',
-    minute:'2-digit',
-    second:'2-digit',
-    hour12:false
-  }).format(new Date());
+          yaw-=dx*.004;
+          pitch-=dy*.004;
+          pitch=Math.max(-1.35,Math.min(1.35,pitch));
 
-  document.getElementById('galleryName').textContent =
-    g.flag+' '+g.name;
-  document.getElementById('localTime').textContent =
-    g.city+' · '+time+' · '+(day?'☀ DAY':'☾ NIGHT');
+          lastLookX=e.clientX;
+          lastLookY=e.clientY;
+          updateCamera();
+        }
+      });
 
-  container.classList.add('visible');
-}
+      renderer.domElement.addEventListener('pointerup',e => {
+        if(e.pointerId!==lookPointer) return;
 
-function updateUserLocationClock() {
-  const time = new Intl.DateTimeFormat('ko-KR',{
-    timeZone:'Asia/Seoul',
-    hour:'2-digit',
-    minute:'2-digit',
-    second:'2-digit',
-    hour12:false
-  }).format(new Date());
+        const dx=e.clientX-touchStartX;
+        const dy=e.clientY-touchStartY;
+        const duration=Date.now()-touchStartTime;
 
-  document.getElementById('userClock').textContent = time;
-}
+        if(
+          !lookMoved &&
+          Math.abs(dx)<12 &&
+          Math.abs(dy)<12 &&
+          duration<450
+        ) touchInteract(e.clientX,e.clientY);
 
-function updateEnvironment() {
-  let nearest=null;
-  let min=Infinity;
+        lookPointer=null;
+      });
 
-  galleries.forEach((g,i) => {
-    const pos=galleryObjects[i].group.position;
-    const d=camera.position.distanceTo(pos);
+      renderer.domElement.addEventListener('pointercancel',() => {
+        lookPointer=null;
+      });
 
-    if(d<min) {
-      min=d;
-      nearest=i;
+      document.addEventListener('mousemove',e => {
+        if(!playing||isMobile) return;
+        if(document.pointerLockElement!==renderer.domElement) return;
+
+        yaw-=e.movementX*.002;
+        pitch-=e.movementY*.002;
+        pitch=Math.max(-1.35,Math.min(1.35,pitch));
+        updateCamera();
+      });
+
+      renderer.domElement.addEventListener('click',() => {
+        if(!playing||isMobile) return;
+
+        if(document.pointerLockElement!==renderer.domElement) {
+          renderer.domElement.requestPointerLock?.();
+        } else {
+          interactCenter();
+        }
+      });
     }
-  });
 
-  // 접근 중인 전시관이 아니라, 실제로 입장한 전시관만 현재 장소로 취급한다.
-  const next = insideGalleryIndex;
-  activeGallery = next;
+    // ======================================
+    // 13. EXHIBIT INTERACTION
+    // ======================================
 
-  if(next === null) {
-    scene.background.set(0x11151e);
-  } else {
-    const g = galleries[next];
-    const hour = getHour(g.timezone);
-    const day = hour >= 6 && hour < 18;
-    scene.background.set(day ? 0x7e8d9c : 0x111522);
-  }
+    function showExhibit(galleryIndex,legendIndex) {
+      activeExhibit={galleryIndex,legendIndex};
+      showExhibitContent(galleryIndex,legendIndex);
 
-  updateGalleryLocationDisplay();
+      document.getElementById('panel').classList.add('open');
+      document.getElementById('prompt').style.display='none';
 
-  galleryObjects.forEach((obj,i) => {
-    const h=getHour(galleries[i].timezone);
-    obj.light.intensity=(h>=6&&h<18)?20:9;
-  });
-}
-
-// ======================================
-// 17. START
-// ======================================
-
-function startGame() {
-  if(!renderer||!camera) return;
-
-  playing=true;
-  document.getElementById('start').style.display='none';
-
-  updateCamera();
-
-  if(!isMobile) {
-    renderer.domElement.requestPointerLock?.();
-  }
-}
-
-document.getElementById('startButton').addEventListener('click',startGame);
-
-// ======================================
-// 18. MAIN ANIMATION
-// ======================================
-
-const clock=new THREE.Clock();
-let lastEnvironmentUpdate=0;
-let lastSkyUpdate=0;
-let lastUserClockUpdate=0;
-
-function animate() {
-  requestAnimationFrame(animate);
-
-  const dt=Math.min(clock.getDelta(),.05);
-  const elapsed=clock.elapsedTime;
-
-  movePlayer(dt);
-  if(galleryObjects[0] && galleryObjects[0].gateController) {
-    galleryObjects[0].gateController.update(dt);
-  }
-  checkGalleryEntrance();
-
-  // 하늘 애니메이션 연결
-  animateSky(dt,elapsed);
-
-  // 전시관 환경 갱신
-  if(elapsed-lastEnvironmentUpdate>2) {
-    updateEnvironment();
-    lastEnvironmentUpdate=elapsed;
-  }
-
-  // 사용자 현지 시간에 맞춰 하늘 갱신
-  if(elapsed-lastSkyUpdate>30) {
-    updateSkyTime();
-    lastSkyUpdate=elapsed;
-  }
-
-  if(elapsed-lastUserClockUpdate>1) {
-    updateUserLocationClock();
-    if(insideGalleryIndex !== null) updateGalleryLocationDisplay();
-    lastUserClockUpdate=elapsed;
-  }
-
-  if(playing) {
-    raycaster.setFromCamera(center,camera);
-    const doorHits=raycaster.intersectObjects(doorMeshes,false);
-    const exhibitHits=raycaster.intersectObjects(exhibitMeshes,false);
-    const prompt=document.getElementById('prompt');
-    const pointerLocked = !isMobile && document.pointerLockElement===renderer.domElement;
-
-    if(pointerLocked && doorHits.length && doorHits[0].distance<15) {
-      const controller = galleryObjects[0] && galleryObjects[0].gateController;
-      prompt.textContent = controller && controller.targetOpen
-        ? '문을 클릭하거나 E 키를 눌러 닫기'
-        : '문을 클릭하거나 E 키를 눌러 열기';
-      prompt.style.display='block';
-    } else if(
-      pointerLocked && exhibitHits.length && exhibitHits[0].distance<12
-    ) {
-      prompt.textContent = ui[language].prompt;
-      prompt.style.display='block';
-    } else {
-      prompt.style.display='none';
+      if(!isMobile) document.exitPointerLock?.();
     }
-  }
 
-  renderer.render(scene,camera);
-}
+    function showExhibitContent(galleryIndex,legendIndex) {
+      const g=galleries[galleryIndex];
+      const legend=g.legends[legendIndex];
 
-// ======================================
-// 19. RESIZE
-// ======================================
+      document.getElementById('panelCountry').textContent =
+        g.flag+' '+g.native+' · '+g.name;
 
-window.addEventListener('resize',() => {
-  if(!camera||!renderer) return;
+      document.getElementById('panelTitle').textContent=legend[0];
+      document.getElementById('panelDescription').textContent=legend[2];
 
-  camera.aspect=innerWidth/innerHeight;
-  camera.updateProjectionMatrix();
+      const meta=document.getElementById('panelMeta');
+      meta.replaceChildren();
 
-  renderer.setSize(innerWidth,innerHeight);
-  renderer.setPixelRatio(Math.min(devicePixelRatio,1.7));
-});
+      const region=document.createElement('div');
+      region.textContent=ui[language].region+' : '+g.native;
 
-// ======================================
-// 20. INITIALIZE
-// ======================================
+      const story=document.createElement('div');
+      story.textContent=ui[language].story+' : '+legend[1];
 
-try {
-  createWorld();
-  setupCameraControls();
-  updateUI();
-  updateCamera();
-  updateEnvironment();
-  updateSkyTime();
-  updateUserLocationClock();
+      const archive=document.createElement('div');
+      archive.style.marginTop='15px';
+      archive.textContent='LEGENDARIUM · WORLD FOLKLORE ARCHIVE';
 
-  renderer.render(scene,camera);
-  animate();
+      meta.append(region,story,archive);
+    }
 
-  document.getElementById('loading').style.display='none';
-  clearTimeout(window.loadingTimeout);
+    function interactDoorRay() {
+      if(!doorMeshes.length) return false;
+      const hits = raycaster.intersectObjects(doorMeshes,false);
+      if(!hits.length || hits[0].distance>15) return false;
 
-  console.log('LEGENDARIUM initialized successfully');
+      const entry = galleryObjects[0];
+      if(entry && entry.gateController) {
+        entry.gateController.toggle();
+        const prompt = document.getElementById('prompt');
+        prompt.textContent = entry.gateController.targetOpen
+          ? '한국 전시관 문이 열립니다.'
+          : '한국 전시관 문을 닫습니다.';
+        prompt.style.display = 'block';
+        return true;
+      }
+      return false;
+    }
 
-} catch(error) {
-  console.error('LEGENDARIUM initialization failed:',error);
-  window.showLoadingError(error);
-}
-</script>
+    function touchInteract(x,y) {
+      const rect=renderer.domElement.getBoundingClientRect();
+      const pointer=new THREE.Vector2(
+        ((x-rect.left)/rect.width)*2-1,
+        -((y-rect.top)/rect.height)*2+1
+      );
 
-</body>
-</html>
+      raycaster.setFromCamera(pointer,camera);
+      if(interactDoorRay()) return;
+
+      const hits=raycaster.intersectObjects(exhibitMeshes,false);
+      if(hits.length&&hits[0].distance<12) {
+        const data=hits[0].object.userData;
+        showExhibit(data.gallery,data.legend);
+      }
+    }
+
+    function interactCenter() {
+      raycaster.setFromCamera(center,camera);
+      if(interactDoorRay()) return;
+
+      const hits=raycaster.intersectObjects(exhibitMeshes,false);
+      if(hits.length&&hits[0].distance<12) {
+        const data=hits[0].object.userData;
+        showExhibit(data.gallery,data.legend);
+      }
+    }
+
+    document.getElementById('closePanel').addEventListener('click',() => {
+      document.getElementById('panel').classList.remove('open');
+    });
+
+    // ======================================
+    // 14. LANGUAGE
+    // ======================================
+
+    function updateUI() {
+      const t=ui[language];
+
+      document.getElementById('mapButton').textContent=t.map;
+      document.getElementById('bottom').textContent=t.move;
+      document.getElementById('prompt').textContent=t.prompt;
+
+      document.getElementById('panel').classList.toggle(
+        'rtl',language==='ar'
+      );
+
+      // 각국 전시관의 위치와 시간은 실제 내부에 들어갔을 때만 표시한다.
+      updateGalleryLocationDisplay();
+
+      if(activeExhibit) {
+        showExhibitContent(
+          activeExhibit.galleryIndex,
+          activeExhibit.legendIndex
+        );
+      }
+    }
+
+    document.getElementById('language').addEventListener('change',e => {
+      language=e.target.value;
+      updateUI();
+      updateEnvironment();
+    });
+
+    // ======================================
+    // 15. WORLD MAP
+    // ======================================
+
+    const mapPanel=document.getElementById('mapPanel');
+    const mapList=document.getElementById('mapList');
+
+    galleries.forEach((g,i) => {
+      const button=document.createElement('button');
+      button.className='mapItem';
+      button.textContent=g.flag+' '+g.native+' · '+g.legends.length+'개의 전설';
+
+      button.addEventListener('click',() => {
+        const angle=i*Math.PI*2/galleries.length;
+
+        camera.position.set(
+          Math.sin(angle)*15,
+          1.7,
+          Math.cos(angle)*15
+        );
+
+        yaw=angle;
+        pitch=0;
+        updateCamera();
+        updateEnvironment();
+
+        mapPanel.style.display='none';
+
+        if(!isMobile&&playing) {
+          renderer.domElement.requestPointerLock?.();
+        }
+      });
+
+      mapList.appendChild(button);
+    });
+
+    document.getElementById('mapButton').addEventListener('click',() => {
+      mapPanel.style.display='block';
+      if(!isMobile) document.exitPointerLock?.();
+    });
+
+    document.getElementById('closeMap').addEventListener('click',() => {
+      mapPanel.style.display='none';
+    });
+
+    // ======================================
+    // 16. LOCAL TIME
+    // ======================================
+
+    function getHour(timezone) {
+      const parts=new Intl.DateTimeFormat('en-US',{
+        timeZone:timezone,
+        hour:'numeric',
+        hour12:false
+      }).formatToParts(new Date());
+
+      return Number(parts.find(p=>p.type==='hour').value);
+    }
+
+    function updateGalleryLocationDisplay() {
+      const container = document.getElementById('galleryLocation');
+
+      if(insideGalleryIndex === null) {
+        container.classList.remove('visible');
+        return;
+      }
+
+      const g = galleries[insideGalleryIndex];
+      const hour = getHour(g.timezone);
+      const day = hour >= 6 && hour < 18;
+      const locale = {
+        ko:'ko-KR',ja:'ja-JP',zh:'zh-CN',
+        ar:'ar',es:'es-MX',el:'el-GR',en:'en-US'
+      }[language] || 'ko-KR';
+
+      const time = new Intl.DateTimeFormat(locale,{
+        timeZone:g.timezone,
+        hour:'2-digit',
+        minute:'2-digit',
+        second:'2-digit',
+        hour12:false
+      }).format(new Date());
+
+      document.getElementById('galleryName').textContent =
+        g.flag+' '+g.name;
+      document.getElementById('localTime').textContent =
+        g.city+' · '+time+' · '+(day?'☀ DAY':'☾ NIGHT');
+
+      container.classList.add('visible');
+    }
+
+    function updateUserLocationClock() {
+      const time = new Intl.DateTimeFormat('ko-KR',{
+        timeZone:'Asia/Seoul',
+        hour:'2-digit',
+        minute:'2-digit',
+        second:'2-digit',
+        hour12:false
+      }).format(new Date());
+
+      document.getElementById('userClock').textContent = time;
+    }
+
+    function updateEnvironment() {
+      let nearest=null;
+      let min=Infinity;
+
+      galleries.forEach((g,i) => {
+        const pos=galleryObjects[i].group.position;
+        const d=camera.position.distanceTo(pos);
+
+        if(d<min) {
+          min=d;
+          nearest=i;
+        }
+      });
+
+      // 접근 중인 전시관이 아니라, 실제로 입장한 전시관만 현재 장소로 취급한다.
+      const next = insideGalleryIndex;
+      activeGallery = next;
+
+      if(next === null) {
+        scene.background.set(0x11151e);
+      } else {
+        const g = galleries[next];
+        const hour = getHour(g.timezone);
+        const day = hour >= 6 && hour < 18;
+        scene.background.set(day ? 0x7e8d9c : 0x111522);
+      }
+
+      updateGalleryLocationDisplay();
+
+      galleryObjects.forEach((obj,i) => {
+        const h=getHour(galleries[i].timezone);
+        obj.light.intensity=(h>=6&&h<18)?20:9;
+      });
+    }
+
+    // ======================================
+    // 17. START
+    // ======================================
+
+    function startGame() {
+      if(!renderer||!camera) return;
+
+      playing=true;
+      document.getElementById('start').style.display='none';
+
+      updateCamera();
+
+      if(!isMobile) {
+        renderer.domElement.requestPointerLock?.();
+      }
+    }
+
+    document.getElementById('startButton').addEventListener('click',startGame);
+
+    // ======================================
+    // 18. MAIN ANIMATION
+    // ======================================
+
+    const clock=new THREE.Clock();
+    let lastEnvironmentUpdate=0;
+    let lastSkyUpdate=0;
+    let lastUserClockUpdate=0;
+
+    function animate() {
+      requestAnimationFrame(animate);
+
+      const dt=Math.min(clock.getDelta(),.05);
+      const elapsed=clock.elapsedTime;
+
+      movePlayer(dt);
+      if(galleryObjects[0] && galleryObjects[0].gateController) {
+        galleryObjects[0].gateController.update(dt);
+      }
+      checkGalleryEntrance();
+
+      // 하늘 애니메이션 연결
+      animateSky(dt,elapsed);
+
+      // 전시관 환경 갱신
+      if(elapsed-lastEnvironmentUpdate>2) {
+        updateEnvironment();
+        lastEnvironmentUpdate=elapsed;
+      }
+
+      // 사용자 현지 시간에 맞춰 하늘 갱신
+      if(elapsed-lastSkyUpdate>30) {
+        updateSkyTime();
+        lastSkyUpdate=elapsed;
+      }
+
+      if(elapsed-lastUserClockUpdate>1) {
+        updateUserLocationClock();
+        if(insideGalleryIndex !== null) updateGalleryLocationDisplay();
+        lastUserClockUpdate=elapsed;
+      }
+
+      if(playing) {
+        raycaster.setFromCamera(center,camera);
+        const doorHits=raycaster.intersectObjects(doorMeshes,false);
+        const exhibitHits=raycaster.intersectObjects(exhibitMeshes,false);
+        const prompt=document.getElementById('prompt');
+        const pointerLocked = !isMobile && document.pointerLockElement===renderer.domElement;
+
+        if(pointerLocked && doorHits.length && doorHits[0].distance<15) {
+          const controller = galleryObjects[0] && galleryObjects[0].gateController;
+          prompt.textContent = controller && controller.targetOpen
+            ? '문을 클릭하거나 E 키를 눌러 닫기'
+            : '문을 클릭하거나 E 키를 눌러 열기';
+          prompt.style.display='block';
+        } else if(
+          pointerLocked && exhibitHits.length && exhibitHits[0].distance<12
+        ) {
+          prompt.textContent = ui[language].prompt;
+          prompt.style.display='block';
+        } else {
+          prompt.style.display='none';
+        }
+      }
+
+      renderer.render(scene,camera);
+    }
+
+    // ======================================
+    // 19. RESIZE
+    // ======================================
+
+    window.addEventListener('resize',() => {
+      if(!camera||!renderer) return;
+
+      camera.aspect=innerWidth/innerHeight;
+      camera.updateProjectionMatrix();
+
+      renderer.setSize(innerWidth,innerHeight);
+      renderer.setPixelRatio(Math.min(devicePixelRatio,1.7));
+    });
+
+    // ======================================
+    // 20. INITIALIZE
+    // ======================================
+
+    try {
+      createWorld();
+      setupCameraControls();
+      updateUI();
+      updateCamera();
+      updateEnvironment();
+      updateSkyTime();
+      updateUserLocationClock();
+
+      renderer.render(scene,camera);
+      animate();
+
+      document.getElementById('loading').style.display='none';
+      clearTimeout(window.loadingTimeout);
+
+      console.log('LEGENDARIUM initialized successfully');
+
+    } catch(error) {
+      console.error('LEGENDARIUM initialization failed:',error);
+      window.showLoadingError(error);
+    }
+    </script>
+
+    </body>
+    </html>
