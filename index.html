@@ -1499,11 +1499,50 @@ function createKoreanSoseulGate(group) {
     cylinder(.045,.09,.18,goldTrim,x,3.6,z-1.0,gate);
   });
 
-  // 실제로 열리는 좌우 양개형 문짝. 경첩은 양쪽 기둥 안쪽에 둔다.
-  const doorWood = new THREE.MeshStandardMaterial({color:0x713126,roughness:.72});
-  const doorDark = new THREE.MeshStandardMaterial({color:0x35231d,roughness:.82});
-  const doorRed = new THREE.MeshStandardMaterial({color:0x8e3028,roughness:.7});
-  const doorGold = new THREE.MeshStandardMaterial({color:0xd4ad62,metalness:.45,roughness:.42});
+  // 실제로 열리는 좌우 양개형 문짝.
+  // 자동문 상단 평행 레일 2개
+const railMaterial = new THREE.MeshStandardMaterial({
+  color:0x39261f,
+  metalness:.35,
+  roughness:.55
+});
+
+const railGold = new THREE.MeshStandardMaterial({
+  color:0xd2aa55,
+  metalness:.5,
+  roughness:.4
+});
+
+// 첫 번째 레일
+box(9.2,.13,.16,railMaterial,0,5.35,z-.25,gate);
+
+// 두 번째 레일
+box(9.2,.13,.16,railMaterial,0,5.65,z-.25,gate);
+
+// 레일 장식
+[-4.2,4.2].forEach(x => {
+  box(.22,.18,.22,railGold,x,5.5,z-.25,gate);
+});
+const doorWood = new THREE.MeshStandardMaterial({
+  color:0x6f2b22,
+  roughness:.76
+});
+
+const doorDark = new THREE.MeshStandardMaterial({
+  color:0x39261f,
+  roughness:.82
+});
+
+const doorRed = new THREE.MeshStandardMaterial({
+  color:0x7b3028,
+  roughness:.72
+});
+
+const doorGold = new THREE.MeshStandardMaterial({
+  color:0xd2aa55,
+  metalness:.45,
+  roughness:.42
+});
   const pivots = [];
   const leaves = [];
   const hingeX = [-4.42,4.42];
@@ -1549,21 +1588,37 @@ function createKoreanSoseulGate(group) {
 
   group.add(gate);
 return {
-    pivots,
-    leaves,
-    openProgress:0,
-    targetOpen:false,
-    get isOpen() { return this.openProgress >= .92; },
+  pivots,
+  leaves,
+  openProgress:0,
+  targetOpen:false,
 
-    update(dt) {
-      const target = this.targetOpen ? 1 : 0;
+  get isOpen() {
+    return this.openProgress >= .92;
+  },
 
-      this.openProgress = THREE.MathUtils.damp(
-        this.openProgress,
-        target,
-        5.5,
-        dt
-      );
+  update(dt) {
+    const target = this.targetOpen ? 1 : 0;
+
+    this.openProgress = THREE.MathUtils.damp(
+      this.openProgress,
+      target,
+      5.5,
+      dt
+    );
+
+    // 자동문 좌우 이동
+    const slideDistance = 4.5;
+    const offset = this.openProgress * slideDistance;
+
+    this.pivots[0].position.x = -4.42 - offset;
+    this.pivots[1].position.x = 4.42 + offset;
+  },
+
+  toggle() {
+    this.targetOpen = !this.targetOpen;
+  }
+};
 
       // 양쪽 문짝이 좌우로 미끄러지듯 열리는 방식
       const slideDistance = 4.5;
