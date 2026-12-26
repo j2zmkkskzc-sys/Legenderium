@@ -1747,13 +1747,16 @@ function createGalleries() {
       0,.05,0,group
     );
 
-    // 모든 전시관은 동일한 불투명 천장으로 덮는다.
-    const galleryCeilingMat = new THREE.MeshStandardMaterial({
-      color:0xffffff,
-      roughness:.92,
-      metalness:0
-    });
-    box(18,.45,18,galleryCeilingMat,0,7.0,0,group);
+// 모든 전시관의 천장을 확장하여 외부 하늘이 보이지 않도록 한다.
+const galleryCeilingMat = new THREE.MeshStandardMaterial({
+  color:0xffffff,
+  roughness:.92,
+  metalness:0,
+  side:THREE.DoubleSide
+});
+
+// 기존 18x18에서 22x22로 확장
+box(22,.5,22,galleryCeilingMat,0,7.0,0,group);
 
     // WHITE CUBE: 장식 몰딩 없이 매끈한 무광 백색 벽과 단순한 전시 받침대.
     const wallMat = new THREE.MeshStandardMaterial({
