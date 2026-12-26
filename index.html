@@ -1548,19 +1548,31 @@ function createKoreanSoseulGate(group) {
   }
 
   group.add(gate);
-  return {
+return {
     pivots,
     leaves,
     openProgress:0,
     targetOpen:false,
     get isOpen() { return this.openProgress >= .92; },
+
     update(dt) {
       const target = this.targetOpen ? 1 : 0;
-      this.openProgress = THREE.MathUtils.damp(this.openProgress,target,5.5,dt);
-      const angle = this.openProgress * Math.PI * .49;
-      this.pivots[0].rotation.y = angle;
-      this.pivots[1].rotation.y = -angle;
+
+      this.openProgress = THREE.MathUtils.damp(
+        this.openProgress,
+        target,
+        5.5,
+        dt
+      );
+
+      // 양쪽 문짝이 좌우로 미끄러지듯 열리는 방식
+      const slideDistance = 4.5;
+      const offset = this.openProgress * slideDistance;
+
+      this.pivots[0].position.x = -4.42 - offset;
+      this.pivots[1].position.x = 4.42 + offset;
     },
+
     toggle() {
       this.targetOpen = !this.targetOpen;
     }
