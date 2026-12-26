@@ -1619,19 +1619,10 @@ return {
     this.targetOpen = !this.targetOpen;
   }
 };
-
-      // 양쪽 문짝이 좌우로 미끄러지듯 열리는 방식
-      const slideDistance = 4.5;
-      const offset = this.openProgress * slideDistance;
-
-      this.pivots[0].position.x = -4.42 - offset;
-      this.pivots[1].position.x = 4.42 + offset;
-    },
-
-    toggle() {
-      this.targetOpen = !this.targetOpen;
-    }
-  };
+toggle() {
+  this.targetOpen = !this.targetOpen;
+}
+};
 }
 
 function registerKoreanExhibit(root, galleryIndex, legendIndex) {
